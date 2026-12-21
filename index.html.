@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Учи Умно</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f7f4;
+  color: #173b32;
+}
+header {
+  background: #087c58;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 38px; }
+header p { margin-bottom: 0; }
+main {
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 20px;
+}
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #00000012;
+  margin-bottom: 22px;
+}
+h2 { color: #087c58; }
+select, button {
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #b8d5c9;
+  font-size: 16px;
+  margin: 6px;
+}
+button {
+  background: #087c58;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+button:hover { background: #056343; }
+#subjects, #topics { display: flex; flex-wrap: wrap; gap: 8px; }
+.item {
+  background: #e4f5ed;
+  border: 1px solid #b9dfcd;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.item:hover { background: #ccebdc; }
+#lesson { line-height: 1.7; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #668078;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌿 Учи Умно</h1>
+  <p>Учи лесно. Знай повече. Постигай мечтите си!</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>🎓 Избери своя клас</h2>
+    <select id="grade" onchange="showSubjects()">
+      <option value="">Избери клас</option>
+    </select>
+  </section>
+
+  <section class="panel">
+    <h2>📚 Предмети</h2>
+    <div id="subjects">Първо избери своя клас.</div>
+  </section>
+
+  <section class="panel">
+    <h2>📖 Теми</h2>
+    <div id="topics">Избери предмет.</div>
+  </section>
+
+  <section class="panel">
+    <h2>📝 Урок</h2>
+    <div id="lesson">Избери тема, за да започнеш да учиш.</div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Учи Умно — Безплатно образование за всички.
+</footer>
+
+<script>
+const grade = document.getElementById("grade");
+
+for (let i = 1; i <= 12; i++) {
+  const option = document.createElement("option");
+  option.value = i;
+  option.textContent = i + ". клас";
+  grade.appendChild(option);
+}
+
+const subjectsByGrade = {
+  1: ["Български език", "Математика", "Околен свят"],
+  2: ["Български език", "Математика", "Околен свят", "Музика"],
+  3: ["Български език", "Математика", "Околен свят", "Човекът и обществото"],
+  4: ["Български език", "Математика", "Човекът и природата", "Човекът и обществото"],
+  5: ["Български език", "Математика", "История", "География", "Човекът и природата"],
+  6: ["Български език", "Математика", "История", "География", "Човекът и природата"],
+  7: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия"],
+  8: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"],
+  9: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"],
+  10: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"],
+  11: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"],
+  12: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"]
+};
+
+function showSubjects() {
+  const number = grade.value;
+  const container = document.getElementById("subjects");
+  document.getElementById("topics").innerHTML = "Избери предмет.";
+  document.getElementById("lesson").textContent = "Избери тема, за да започнеш да учиш.";
+  container.innerHTML = "";
+
+  if (!number) {
+    container.textContent = "Първо избери своя клас.";
+    return;
+  }
+
+  subjectsByGrade[number].forEach(subject => {
+    const button = document.createElement("button");
+    button.className = "item";
+    button.textContent = subject;
+    button.onclick = () => showTopics(subject, number);
+    container.appendChild(button);
+  });
+}
+
+function showTopics(subject, number) {
+  const topics = document.getElementById("topics");
+  topics.innerHTML = "";
+  document.getElementById("lesson").textContent = "Избери тема.";
+
+  ["Основни знания", "Упражнения", "Преговор", "Тест"].forEach(topic => {
+    const button = document.createElement("button");
+    button.className = "item";
+    button.textContent = topic;
+    button.onclick = () => showLesson(subject, topic, number);
+    topics.appendChild(button);
+  });
+}
+
+function showLesson(subject, topic, number) {
+  document.getElementById("lesson").innerHTML =
+    "<h3>" + subject + " — " + number + ". клас</h3>" +
+    "<p>Тема: " + topic + "</p>" +
+    "<p>Тук ще бъдат добавени пълни уроци, обяснения, примери и задачи за упражнение.</p>" +
+    "<p>🌱 Продължавай да учиш и да откриваш нови знания!</p>";
+}
+</script>
+</body>
+</html>
