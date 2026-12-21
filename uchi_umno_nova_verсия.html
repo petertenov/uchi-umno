@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Учи Умно</title>
+<style>
+:root{--blue:#2457c5;--navy:#172b4d;--bg:#f4f7fc;--ink:#1d2939;--muted:#667085;--line:#e4eaf3;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#173b83,#3478df);color:white;padding:25px max(20px,calc((100% - 1050px)/2))}
+header h1{margin:0;font-size:30px}header p{margin:8px 0 0;color:#e5edff}
+main{max-width:1050px;margin:25px auto;padding:0 18px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 4px 16px #16345b0a}
+h2{margin:0 0 8px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 16px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+button{border:0;border-radius:10px;padding:12px 14px;background:#edf3ff;color:#214b9b;font-weight:700;cursor:pointer;font-size:15px;transition:.15s}
+button:hover{filter:brightness(.96);transform:translateY(-1px)}
+button.active{background:var(--blue);color:white}
+button.primary{background:var(--blue);color:white}
+button.secondary{background:#eef2f7;color:#344054}
+button:focus-visible{outline:3px solid #9dbbff;outline-offset:2px}
+.hidden{display:none!important}
+.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.subject{background:white;border:1px solid var(--line);text-align:left;color:var(--ink);padding:16px;border-radius:12px}
+.subject.active{border:2px solid var(--blue);background:#f4f7ff}
+.subject small{display:block;color:var(--muted);font-weight:400;margin-top:5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.content{background:#fbfcff;border:1px solid var(--line);border-radius:12px;padding:18px;line-height:1.65;min-height:110px}
+.content h3{margin-top:0;color:var(--navy)}
+.question{padding:14px;background:white;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+input[type=text]{padding:11px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;width:min(220px,100%)}
+.feedback{font-weight:700;margin-top:10px}.good{color:var(--green)}.bad{color:#b42318}
+footer{text-align:center;color:var(--muted);padding:18px;font-size:13px}
+@media(max-width:600px){header h1{font-size:25px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header><h1>📚 Учи Умно</h1><p>Учи безплатно. Разбирай. Упражнявай се. Напредвай!</p></header>
+<main>
+<section class="panel" id="gradePanel">
+<h2>1. Избери своя клас</h2>
+<p class="sub">Натисни бутона на своя клас, за да видиш предметите за него.</p>
+<div class="grid" id="gradeButtons"></div>
+</section>
+<section class="panel hidden" id="subjectPanel">
+<h2 id="subjectHeading">2. Избери предмет</h2>
+<p class="sub" id="gradeDescription"></p>
+<div class="subject-grid" id="subjectButtons"></div>
+</section>
+<section class="panel hidden" id="studyPanel">
+<h2 id="studyHeading">Материали</h2>
+<p class="sub" id="studyDescription"></p>
+<div class="tabs">
+<button class="active" data-tab="lesson">📖 Урок</button>
+<button data-tab="test">✍️ Тест</button>
+<button data-tab="mind">🧠 Мисловна карта</button>
+<button data-tab="practice">➗ Задачи</button>
+</div>
+<div class="content" id="studyContent"></div>
+</section>
+</main>
+<footer>Учи Умно · Безплатен учебен помощник · Материалите са примерни и трябва да се сверяват с учебната програма.</footer>
+<script>
+"use strict";
+const subjectsByGrade = {
+1:["Български език","Математика","Родинознание","Музика","Изобразително изкуство","Технологии и предприемачество"],
+2:["Български език","Математика","Родинознание","Музика","Изобразително изкуство","Технологии и предприемачество"],
+3:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика","Изобразително изкуство","Технологии и предприемачество"],
+4:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика","Изобразително изкуство","Технологии и предприемачество"],
+5:["Български език","Литература","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране и информационни технологии","Чужд език"],
+6:["Български език","Литература","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране и информационни технологии","Чужд език"],
+7:["Български език","Литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Чужд език"],
+8:["Български език","Литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Чужд език"],
+9:["Български език","Литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Чужд език","Информационни технологии"],
+10:["Български език","Литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Чужд език","Информационни технологии"],
+11:["Български език","Литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Чужд език","Информационни технологии"],
+12:["Български език","Литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Чужд език","Информационни технологии"]
+};
+const topics = {
+"Математика":["Числа и действия","Геометрични фигури","Текстови задачи"],
+"Български език":["Звукове и букви","Думи и изречения","Правопис"],
+"Литература":["Художествен текст","Герои и сюжет","Основна идея"],
+"История и цивилизации":["Исторически извори","Общества и държави","Важни събития"],
+"География и икономика":["Географска карта","Природа и население","Стопанство"],
+"Човекът и природата":["Живата и неживата природа","Вещества","Сили и движение"],
+"Биология и здравно образование":["Клетка и организми","Човешко тяло","Екосистеми"],
+"Физика и астрономия":["Движение и сили","Енергия","Електричество"],
+"Химия и опазване на околната среда":["Вещества и смеси","Химични елементи","Химични реакции"],
+"Чужд език":["Основни думи и изрази","Граматика","Четене с разбиране"]
+};
+let selectedGrade=null, selectedSubject=null, selectedTab="lesson", selectedTopic="";
+const gradeButtons=document.getElementById("gradeButtons");
+for(let g=1;g<=12;g++){const b=document.createElement("button");b.textContent=g+". клас";b.addEventListener("click",()=>chooseGrade(g,b));gradeButtons.appendChild(b)}
+function chooseGrade(g,button){
+ selectedGrade=g;selectedSubject=null;
+ document.querySelectorAll("#gradeButtons button").forEach(x=>x.classList.remove("active"));button.classList.add("active");
+ document.getElementById("subjectHeading").textContent="2. Предмети за "+g+". клас";
+ document.getElementById("gradeDescription").textContent="Избери предмет. Показани са примерни предмети за този клас.";
+ const wrap=document.getElementById("subjectButtons");wrap.innerHTML="";
+ subjectsByGrade[g].forEach(s=>{const b=document.createElement("button");b.className="subject";b.innerHTML="<strong>"+s+"</strong><small>Отвори темите</small>";b.addEventListener("click",()=>chooseSubject(s,b));wrap.appendChild(b)});
+ document.getElementById("subjectPanel").classList.remove("hidden");document.getElementById("studyPanel").classList.add("hidden");
+ document.getElementById("subjectPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function chooseSubject(s,button){
+ selectedSubject=s;document.querySelectorAll(".subject").forEach(x=>x.classList.remove("active"));button.classList.add("active");
+ const list=topics[s]||["Въведение","Основни понятия","Упражнение"];
+ selectedTopic=list[0];
+ document.getElementById("studyHeading").textContent=s+" · "+selectedGrade+". клас";
+ document.getElementById("studyDescription").textContent="Избери тема и после отвори урок, тест или мисловна карта.";
+ document.getElementById("studyPanel").classList.remove("hidden");renderContent();
+ document.getElementById("studyPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function renderContent(){
+ const box=document.getElementById("studyContent");
+ const list=topics[selectedSubject]||["Въведение","Основни понятия","Упражнение"];
+ let html='<label for="topicSelect"><strong>Тема: </strong></label><select id="topicSelect" style="padding:9px;border:1px solid #cbd5e1;border-radius:8px;max-width:100%">';
+ list.forEach(t=>html+='<option '+(t===selectedTopic?'selected':'')+'>'+t+'</option>');
+ html+='</select><div id="tabBody" style="margin-top:18px"></div>';box.innerHTML=html;
+ document.getElementById("topicSelect").addEventListener("change",e=>{selectedTopic=e.target.value;renderTab()});
+ document.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("active",b.dataset.tab===selectedTab);b.onclick=()=>{selectedTab=b.dataset.tab;document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));renderTab()}});
+ renderTab();
+}
+function renderTab(){
+ const body=document.getElementById("tabBody");if(!body)return;
+ if(selectedTab==="lesson")body.innerHTML='<h3>'+selectedTopic+'</h3><p>В тази тема ще научиш основните понятия и ще упражниш знанията си. Прочети внимателно обяснението, запиши важните думи и опитай примерите.</p><p><strong>Запомни:</strong> Разделяй темата на малки части, търси примери и проверявай дали можеш да обясниш наученото със свои думи.</p><p><em>Това е примерен урок. Съдържанието трябва да се допълни и провери спрямо учебната програма и учебника за съответния клас.</em></p>';
+ if(selectedTab==="mind")body.innerHTML='<h3>Мисловна карта: '+selectedTopic+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;text-align:center"><div class="question"><strong>Основна идея</strong><br>'+selectedTopic+'</div><div class="question"><strong>Понятия</strong><br>Ключови думи</div><div class="question"><strong>Примери</strong><br>От учебника и живота</div><div class="question"><strong>Запомни</strong><br>Най-важното</div></div>';
+ if(selectedTab==="test")body.innerHTML='<h3>Кратък тест</h3><p>Коя е най-добрата стратегия за учене на нова тема?</p><div class="question"><label><input type="radio" name="t" value="a"> Да прочета внимателно и да дам пример.</label><br><label><input type="radio" name="t" value="b"> Да прескоча обясненията.</label><br><label><input type="radio" name="t" value="c"> Да не проверявам знанията си.</label><br><button class="primary" id="checkTest" style="margin-top:12px">Провери</button><div id="testFeedback" class="feedback"></div></div>';
+ if(selectedTab==="test")document.getElementById("checkTest").onclick=()=>{const v=document.querySelector('input[name="t"]:checked');document.getElementById("testFeedback").textContent=!v?"Избери отговор.":v.value==="a"?"Правилно! Браво!":"Опитай отново.";document.getElementById("testFeedback").className="feedback "+(v&&v.value==="a"?"good":"bad")};
+ if(selectedTab==="practice"){
+  if(selectedSubject==="Математика"){body.innerHTML='<h3>Математически задачи</h3><p>Реши задачите и натисни „Провери“.</p><div class="question">1. Колко е 24 + 18? <br><input id="a1" type="text" placeholder="Твоят отговор"></div><div class="question">2. Колко е 7 × 6? <br><input id="a2" type="text" placeholder="Твоят отговор"></div><div class="question">3. Колко е 100 − 37? <br><input id="a3" type="text" placeholder="Твоят отговор"></div><button class="primary" id="checkMath">Провери отговорите</button><div id="mathFeedback" class="feedback"></div>' ;
+  document.getElementById("checkMath").onclick=()=>{let answers=[42,42,63],score=0;answers.forEach((a,i)=>{if(document.getElementById("a"+(i+1)).value.trim()===String(a))score++});const f=document.getElementById("mathFeedback");f.textContent="Резултат: "+score+" от 3 верни отговора.";f.className="feedback "+(score===3?"good":"bad")};
+  }else body.innerHTML='<h3>Упражнение</h3><p>Запиши три важни неща, които научи по темата „'+selectedTopic+'“.</p><textarea style="width:100%;min-height:100px;padding:10px;border:1px solid #cbd5e1;border-radius:8px" placeholder="Моите отговори..."></textarea><p><em>Тук можеш да добавиш свои бележки.</em></p>';
+ }
+}
+</script>
+</body>
+</html>
