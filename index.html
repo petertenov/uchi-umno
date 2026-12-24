@@ -96,25 +96,140 @@ container.appendChild(button);
 });
 }
 
-function showTopics(subject,number){
-let topics=document.getElementById("topics");
-topics.innerHTML="";
-document.getElementById("lesson").textContent="Избери тема.";
-["Основни знания","Упражнения","Преговор","Тест"].forEach(topic=>{
-let button=document.createElement("button");
-button.className="item";
-button.textContent=topic;
-button.onclick=()=>showLesson(subject,topic,number);
-topics.appendChild(button);
-});
+function showTopics(subject, number) {
+  const topics = document.getElementById("topics");
+  topics.innerHTML = "";
+  document.getElementById("lesson").textContent = "Избери тема.";
+
+  let lessonTopics = [
+    "Основни знания",
+    "Упражнения",
+    "Преговор",
+    "Тест"
+  ];
+
+  if (subject === "Математика" && number === "6") {
+    lessonTopics = [
+      "Рационални числа",
+      "Обикновени дроби",
+      "Десетични дроби",
+      "Пропорции",
+      "Проценти",
+      "Степенуване",
+      "Изрази и уравнения",
+      "Геометрични фигури"
+    ];
+  }
+
+  lessonTopics.forEach(topic => {
+    const button = document.createElement("button");
+    button.className = "item";
+    button.textContent = topic;
+    button.onclick = () => showLesson(subject, topic, number);
+    topics.appendChild(button);
+  });
 }
 
-function showLesson(subject,topic,number){
-document.getElementById("lesson").innerHTML=
-"<h3>"+subject+" — "+number+". клас</h3>"+
-"<p>Тема: "+topic+"</p>"+
-"<p>Тук ще добавим пълни уроци, обяснения, примери и задачи.</p>"+
-"<p>🌱 Продължавай да учиш!</p>";
+function showLesson(subject, topic, number) {
+  const lesson = document.getElementById("lesson");
+
+  const mathLessons = {
+    "Рационални числа": `
+      <h3>Рационални числа</h3>
+      <p>Рационалните числа са числата, които могат да се представят като дроб a/b, където b не е равно на 0.</p>
+      <h4>Примери</h4>
+      <p>1/2 = 0,5</p>
+      <p>-3 = -3/1</p>
+      <p>0,25 = 1/4</p>
+      <h4>Запомни</h4>
+      <p>Рационалните числа могат да бъдат положителни, отрицателни или нула.</p>
+    `,
+    "Обикновени дроби": `
+      <h3>Обикновени дроби</h3>
+      <p>Обикновената дроб има числител и знаменател.</p>
+      <p>Например при 3/4 числителят е 3, а знаменателят е 4.</p>
+      <h4>Събиране с еднакви знаменатели</h4>
+      <p>2/7 + 3/7 = 5/7</p>
+      <h4>Умножение</h4>
+      <p>2/3 × 3/5 = 6/15 = 2/5</p>
+    `,
+    "Десетични дроби": `
+      <h3>Десетични дроби</h3>
+      <p>Десетичните дроби записваме с десетична запетая.</p>
+      <p>Пример: 0,5; 1,25; 3,75.</p>
+      <h4>Събиране</h4>
+      <p>2,5 + 1,3 = 3,8</p>
+      <h4>Умножение</h4>
+      <p>1,2 × 3 = 3,6</p>
+    `,
+    "Пропорции": `
+      <h3>Пропорции</h3>
+      <p>Пропорция е равенство между две отношения.</p>
+      <p>Например: 2/4 = 3/6.</p>
+      <h4>Основно свойство</h4>
+      <p>Произведението на крайните членове е равно на произведението на средните членове.</p>
+      <p>2 × 6 = 4 × 3 = 12.</p>
+    `,
+    "Проценти": `
+      <h3>Проценти</h3>
+      <p>Процент означава една стотна част от цялото.</p>
+      <p>1% = 1/100 = 0,01.</p>
+      <h4>Пример</h4>
+      <p>20% от 150 = 150 × 20 / 100 = 30.</p>
+    `,
+    "Степенуване": `
+      <h3>Степенуване</h3>
+      <p>Степента показва колко пъти умножаваме едно число само по себе си.</p>
+      <p>2³ = 2 × 2 × 2 = 8.</p>
+      <p>5² = 5 × 5 = 25.</p>
+    `,
+    "Изрази и уравнения": `
+      <h3>Изрази и уравнения</h3>
+      <p>Числовият израз съдържа числа и действия.</p>
+      <p>Пример: 5 + 3 × 2 = 11.</p>
+      <h4>Уравнение</h4>
+      <p>x + 7 = 12</p>
+      <p>x = 12 - 7</p>
+      <p><b>x = 5</b></p>
+    `,
+    "Геометрични фигури": `
+      <h3>Геометрични фигури</h3>
+      <p>Периметърът е сборът от дължините на всички страни.</p>
+      <p>Лице на правоъгълник: S = a × b.</p>
+      <p>Периметър на правоъгълник: P = 2(a + b).</p>
+      <h4>Пример</h4>
+      <p>При страни 5 cm и 3 cm:</p>
+      <p>S = 5 × 3 = 15 cm².</p>
+    `
+  };
+
+  if (subject === "Математика" && number === "6" && mathLessons[topic]) {
+    lesson.innerHTML = mathLessons[topic] + `
+      <hr>
+      <h3>📝 Провери знанията си</h3>
+      <p>Колко е 20% от 100?</p>
+      <input id="answer" type="number" placeholder="Твоят отговор">
+      <button onclick="checkAnswer()">Провери</button>
+      <p id="result"></p>
+    `;
+  } else {
+    lesson.innerHTML = `
+      <h3>${subject} — ${number}. клас</h3>
+      <p>Тема: ${topic}</p>
+      <p>Учебните материали за тази тема предстои да бъдат добавени.</p>
+    `;
+  }
+}
+
+function checkAnswer() {
+  const answer = document.getElementById("answer").value;
+  const result = document.getElementById("result");
+
+  if (answer.trim() === "20") {
+    result.textContent = "🎉 Браво! Правилен отговор!";
+  } else {
+    result.textContent = "Опитай отново!";
+  }
 }
 </script>
 </body>
