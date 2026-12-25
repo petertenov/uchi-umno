@@ -1,103 +1,226 @@
 
+
 <!DOCTYPE html>
 <html lang="bg">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Учи Умно</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eff8f3;color:#173b32}
-header{background:#087c58;color:white;text-align:center;padding:35px 15px}
-header h1{font-size:42px;margin:0}
-header p{font-size:18px}
-main{max-width:950px;margin:30px auto;padding:15px}
-.panel{background:white;padding:25px;margin-bottom:20px;border-radius:18px;box-shadow:0 5px 20px #0001}
-h2{color:#087c58}
-select,button{padding:13px;border-radius:10px;border:1px solid #b8d5c9;font-size:16px;margin:5px}
-button{background:#087c58;color:white;border:0;cursor:pointer}
-button:hover{background:#056343}
-.item{background:#e4f5ed;color:#173b32;border:1px solid #b9dfcd}
-#subjects,#topics{display:flex;flex-wrap:wrap;gap:8px}
-#lesson{line-height:1.7}
-footer{text-align:center;padding:25px;color:#668078}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eff8f3;
+  color: #173b32;
+}
+
+header {
+  background: linear-gradient(135deg, #087c58, #064d3b);
+  color: white;
+  text-align: center;
+  padding: 45px 15px;
+}
+
+header h1 {
+  font-size: 42px;
+  margin: 0;
+}
+
+header p {
+  font-size: 18px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.panel {
+  background: white;
+  padding: 25px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #0001;
+}
+
+h2 {
+  color: #087c58;
+  margin-top: 0;
+}
+
+select, button, input {
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #b8d5c9;
+  font-size: 16px;
+  margin: 5px;
+}
+
+select {
+  min-width: 180px;
+  background: white;
+}
+
+button {
+  background: #087c58;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #056343;
+  transform: translateY(-2px);
+}
+
+.item {
+  background: #e4f5ed;
+  color: #173b32;
+  border: 1px solid #b9dfcd;
+}
+
+.item:hover {
+  background: #c9ead9;
+}
+
+#subjects, #topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#lesson {
+  line-height: 1.8;
+}
+
+#lesson h3 {
+  color: #087c58;
+}
+
+#lesson h4 {
+  color: #176b50;
+}
+
+.quiz {
+  background: #eff8f3;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #668078;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 32px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🌿 Учи Умно</h1>
-<p>Учи лесно. Знай повече. Постигай мечтите си!</p>
+  <h1>🌿 Учи Умно</h1>
+  <p>Учи лесно. Знай повече. Постигай мечтите си!</p>
 </header>
 
 <main>
+
 <section class="panel">
-<h2>🎓 Избери своя клас</h2>
-<select id="grade" onchange="showSubjects()">
-<option value="">Избери клас</option>
-</select>
+  <h2>🎓 Избери своя клас</h2>
+  <select id="grade" onchange="showSubjects()">
+    <option value="">Избери клас</option>
+  </select>
 </section>
 
 <section class="panel">
-<h2>📚 Предмети</h2>
-<div id="subjects">Първо избери своя клас.</div>
+  <h2>📚 Предмети</h2>
+  <div id="subjects">Първо избери своя клас.</div>
 </section>
 
 <section class="panel">
-<h2>📖 Теми</h2>
-<div id="topics">Избери предмет.</div>
+  <h2>📖 Теми</h2>
+  <div id="topics">Избери предмет.</div>
 </section>
 
 <section class="panel">
-<h2>📝 Урок</h2>
-<div id="lesson">Избери тема, за да започнеш.</div>
+  <h2>📝 Урок</h2>
+  <div id="lesson">Избери тема, за да започнеш.</div>
 </section>
+
 </main>
 
-<footer>© 2026 Учи Умно — Безплатно образование за всички.</footer>
+<footer>
+  © 2026 Учи Умно — Безплатно образование за всички.
+</footer>
 
 <script>
-const grade=document.getElementById("grade");
 
-for(let i=1;i<=12;i++){
-let option=document.createElement("option");
-option.value=i;
-option.textContent=i+". клас";
-grade.appendChild(option);
+const grade = document.getElementById("grade");
+
+for (let i = 1; i <= 12; i++) {
+  let option = document.createElement("option");
+  option.value = i;
+  option.textContent = i + ". клас";
+  grade.appendChild(option);
 }
 
-const subjectsByGrade={
-1:["Български език","Математика","Околен свят"],
-2:["Български език","Математика","Околен свят"],
-3:["Български език","Математика","Околен свят","Човекът и обществото"],
-4:["Български език","Математика","Човекът и природата","Човекът и обществото"],
-5:["Български език","Математика","История","География","Човекът и природата"],
-6:["Български език","Математика","История","География","Човекът и природата"],
-7:["Български език","Математика","История","География","Биология","Физика","Химия"],
-8:["Български език","Математика","История","География","Биология","Физика","Химия","Чужди езици"],
-9:["Български език","Математика","История","География","Биология","Физика","Химия","Чужди езици"],
-10:["Български език","Математика","История","География","Биология","Физика","Химия","Чужди езици"],
-11:["Български език","Математика","История","География","Биология","Физика","Химия","Чужди езици"],
-12:["Български език","Математика","История","География","Биология","Физика","Химия","Чужди езици"]
+const subjectsByGrade = {
+  1: ["Български език", "Математика", "Околен свят"],
+  2: ["Български език", "Математика", "Околен свят"],
+  3: ["Български език", "Математика", "Околен свят", "Човекът и обществото"],
+  4: ["Български език", "Математика", "Човекът и природата", "Човекът и обществото"],
+  5: ["Български език", "Математика", "История", "География", "Човекът и природата"],
+  6: ["Български език", "Математика", "История", "География", "Човекът и природата"],
+  7: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия"],
+  8: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"],
+  9: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"],
+  10: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"],
+  11: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"],
+  12: ["Български език", "Математика", "История", "География", "Биология", "Физика", "Химия", "Чужди езици"]
 };
 
-function showSubjects(){
-let number=grade.value;
-let container=document.getElementById("subjects");
-document.getElementById("topics").innerHTML="Избери предмет.";
-document.getElementById("lesson").textContent="Избери тема, за да започнеш.";
-container.innerHTML="";
-if(!number){container.textContent="Първо избери своя клас.";return;}
-subjectsByGrade[number].forEach(subject=>{
-let button=document.createElement("button");
-button.className="item";
-button.textContent=subject;
-button.onclick=()=>showTopics(subject,number);
-container.appendChild(button);
-});
+function showSubjects() {
+  let number = grade.value;
+  let container = document.getElementById("subjects");
+
+  document.getElementById("topics").innerHTML = "Избери предмет.";
+  document.getElementById("lesson").textContent = "Избери тема, за да започнеш.";
+  container.innerHTML = "";
+
+  if (!number) {
+    container.textContent = "Първо избери своя клас.";
+    return;
+  }
+
+  subjectsByGrade[number].forEach(subject => {
+    let button = document.createElement("button");
+    button.className = "item";
+    button.textContent = subject;
+    button.onclick = () => showTopics(subject, number);
+    container.appendChild(button);
+  });
 }
 
 function showTopics(subject, number) {
   const topics = document.getElementById("topics");
+
   topics.innerHTML = "";
   document.getElementById("lesson").textContent = "Избери тема.";
 
@@ -117,7 +240,11 @@ function showTopics(subject, number) {
       "Проценти",
       "Степенуване",
       "Изрази и уравнения",
-      "Геометрични фигури"
+      "Геометрични фигури",
+      "Отрицателни числа",
+      "Координатна система",
+      "Делимост на числата",
+      "Симетрия"
     ];
   }
 
@@ -130,114 +257,125 @@ function showTopics(subject, number) {
   });
 }
 
+const mathLessons = {
+
+  "Рационални числа": `
+    <h3>Рационални числа</h3>
+    <p>Рационалните числа са числата, които могат да се представят като дроб a/b, където b не е равно на 0.</p>
+    <h4>Примери</h4>
+    <p>1/2 = 0,5</p>
+    <p>-3 = -3/1</p>
+    <p>0,25 = 1/4</p>
+    <p>Рационалните числа могат да бъдат положителни, отрицателни или нула.</p>
+  `,
+
+  "Обикновени дроби": `
+    <h3>Обикновени дроби</h3>
+    <p>Обикновената дроб има числител и знаменател.</p>
+    <p>Например при 3/4 числителят е 3, а знаменателят е 4.</p>
+    <h4>Събиране</h4>
+    <p>2/7 + 3/7 = 5/7</p>
+    <h4>Умножение</h4>
+    <p>2/3 × 3/5 = 6/15 = 2/5</p>
+  `,
+
+  "Десетични дроби": `
+    <h3>Десетични дроби</h3>
+    <p>Десетичните дроби записваме с десетична запетая.</p>
+    <p>Примери: 0,5; 1,25; 3,75.</p>
+    <h4>Събиране</h4>
+    <p>2,5 + 1,3 = 3,8</p>
+    <h4>Умножение</h4>
+    <p>1,2 × 3 = 3,6</p>
+  `,
+
+  "Пропорции": `
+    <h3>Пропорции</h3>
+    <p>Пропорция е равенство между две отношения.</p>
+    <p>Например: 2/4 = 3/6.</p>
+    <h4>Основно свойство</h4>
+    <p>Произведението на крайните членове е равно на произведението на средните членове.</p>
+    <p>2 × 6 = 4 × 3 = 12.</p>
+  `,
+
+  "Проценти": `
+    <h3>Проценти</h3>
+    <p>Процент означава една стотна част от цялото.</p>
+    <p>1% = 1/100 = 0,01.</p>
+    <h4>Пример</h4>
+    <p>20% от 150 = 150 × 20 / 100 = 30.</p>
+  `,
+
+  "Степенуване": `
+    <h3>Степенуване</h3>
+    <p>Степента показва колко пъти умножаваме едно число само по себе си.</p>
+    <p>2³ = 2 × 2 × 2 = 8.</p>
+    <p>5² = 5 × 5 = 25.</p>
+  `,
+
+  "Изрази и уравнения": `
+    <h3>Изрази и уравнения</h3>
+    <p>Числовият израз съдържа числа и действия.</p>
+    <p>Пример: 5 + 3 × 2 = 11.</p>
+    <h4>Уравнение</h4>
+    <p>x + 7 = 12</p>
+    <p>x = 12 - 7</p>
+    <p><b>x = 5</b></p>
+  `,
+
+  "Геометрични фигури": `
+    <h3>Геометрични фигури</h3>
+    <p>Периметърът е сборът от дължините на всички страни.</p>
+    <p>Лице на правоъгълник: S = a × b.</p>
+    <p>Периметър на правоъгълник: P = 2(a + b).</p>
+    <h4>Пример</h4>
+    <p>При страни 5 cm и 3 cm:</p>
+    <p>S = 5 × 3 = 15 cm².</p>
+  `,
+
+  "Отрицателни числа": `
+    <h3>Отрицателни числа</h3>
+    <p>Отрицателните числа са по-малки от нулата.</p>
+    <p>Примери: -1, -5, -12.</p>
+    <p>(-3) + (-2) = -5</p>
+  `,
+
+  "Координатна система": `
+    <h3>Координатна система</h3>
+    <p>Точките се определят чрез координати.</p>
+    <p>Например A(2; 3) е точка с координати 2 и 3.</p>
+  `,
+
+  "Делимост на числата": `
+    <h3>Делимост на числата</h3>
+    <p>Едно число се дели на друго без остатък, когато резултатът е цяло число.</p>
+    <p>24 : 6 = 4.</p>
+  `,
+
+  "Симетрия": `
+    <h3>Симетрия</h3>
+    <p>Фигурата има ос на симетрия, ако двете ѝ половини съвпадат при сгъване.</p>
+    <p>Квадратът има 4 оси на симетрия.</p>
+  `
+};
+
 function showLesson(subject, topic, number) {
   const lesson = document.getElementById("lesson");
 
-  const mathLessons = {
-    "Рационални числа": `
-      <h3>Рационални числа</h3>
-      <p>Рационалните числа са числата, които могат да се представят като дроб a/b, където b не е равно на 0.</p>
-      <h4>Примери</h4>
-      <p>1/2 = 0,5</p>
-      <p>-3 = -3/1</p>
-      <p>0,25 = 1/4</p>
-      <h4>Запомни</h4>
-      <p>Рационалните числа могат да бъдат положителни, отрицателни или нула.</p>
-    `,
-    "Обикновени дроби": `
-      <h3>Обикновени дроби</h3>
-      <p>Обикновената дроб има числител и знаменател.</p>
-      <p>Например при 3/4 числителят е 3, а знаменателят е 4.</p>
-      <h4>Събиране с еднакви знаменатели</h4>
-      <p>2/7 + 3/7 = 5/7</p>
-      <h4>Умножение</h4>
-      <p>2/3 × 3/5 = 6/15 = 2/5</p>
-    `,
-    "Десетични дроби": `
-      <h3>Десетични дроби</h3>
-      <p>Десетичните дроби записваме с десетична запетая.</p>
-      <p>Пример: 0,5; 1,25; 3,75.</p>
-      <h4>Събиране</h4>
-      <p>2,5 + 1,3 = 3,8</p>
-      <h4>Умножение</h4>
-      <p>1,2 × 3 = 3,6</p>
-    `,
-    "Пропорции": `
-      <h3>Пропорции</h3>
-      <p>Пропорция е равенство между две отношения.</p>
-      <p>Например: 2/4 = 3/6.</p>
-      <h4>Основно свойство</h4>
-      <p>Произведението на крайните членове е равно на произведението на средните членове.</p>
-      <p>2 × 6 = 4 × 3 = 12.</p>
-    `,
-    "Проценти": `
-      <h3>Проценти</h3>
-      <p>Процент означава една стотна част от цялото.</p>
-      <p>1% = 1/100 = 0,01.</p>
-      <h4>Пример</h4>
-      <p>20% от 150 = 150 × 20 / 100 = 30.</p>
-    `,
-    "Степенуване": `
-      <h3>Степенуване</h3>
-      <p>Степента показва колко пъти умножаваме едно число само по себе си.</p>
-      <p>2³ = 2 × 2 × 2 = 8.</p>
-      <p>5² = 5 × 5 = 25.</p>
-    `,
-    "Изрази и уравнения": `
-      <h3>Изрази и уравнения</h3>
-      <p>Числовият израз съдържа числа и действия.</p>
-      <p>Пример: 5 + 3 × 2 = 11.</p>
-      <h4>Уравнение</h4>
-      <p>x + 7 = 12</p>
-      <p>x = 12 - 7</p>
-      <p><b>x = 5</b></p>
-    `,
-    "Геометрични фигури": `
-      <h3>Геометрични фигури</h3>
-      <p>Периметърът е сборът от дължините на всички страни.</p>
-      <p>Лице на правоъгълник: S = a × b.</p>
-      <p>Периметър на правоъгълник: P = 2(a + b).</p>
-      <h4>Пример</h4>
-      <p>При страни 5 cm и 3 cm:</p>
-      <p>S = 5 × 3 = 15 cm².</p>
-    `
-    `,
-    "Отрицателни числа": `
-      <h3>Отрицателни числа</h3>
-      <p>Отрицателните числа са по-малки от нулата.</p>
-      <p>Примери: -1, -5, -12.</p>
-      <p>(-3) + (-2) = -5</p>
-    `,
-    "Координатна система": `
-      <h3>Координатна система</h3>
-      <p>Точките се определят чрез координати.</p>
-      <p>Например A(2; 3) е точка с координати 2 и 3.</p>
-    `,
-    "Делимост на числата": `
-      <h3>Делимост на числата</h3>
-      <p>24 се дели на 6 без остатък, защото 24 : 6 = 4.</p>
-    `,
-    "Симетрия": `
-      <h3>Симетрия</h3>
-      <p>Фигурата има ос на симетрия, ако двете ѝ половини съвпадат при сгъване.</p>
-      <p>Квадратът има 4 оси на симетрия.</p>
-    `
-  };
-  
-
   if (subject === "Математика" && number === "6" && mathLessons[topic]) {
     lesson.innerHTML = mathLessons[topic] + `
-      <hr>
-      <h3>📝 Провери знанията си</h3>
-      <p>Колко е 20% от 100?</p>
-      <input id="answer" type="number" placeholder="Твоят отговор">
-      <button onclick="checkAnswer()">Провери</button>
-      <p id="result"></p>
+      <div class="quiz">
+        <h3>📝 Провери знанията си</h3>
+        <p>Колко е 20% от 100?</p>
+        <input id="answer" type="number" placeholder="Твоят отговор">
+        <button onclick="checkAnswer()">Провери</button>
+        <p id="result"></p>
+      </div>
     `;
   } else {
     lesson.innerHTML = `
       <h3>${subject} — ${number}. клас</h3>
-      <p>Тема: ${topic}</p>
+      <p><b>Тема:</b> ${topic}</p>
       <p>Учебните материали за тази тема предстои да бъдат добавени.</p>
     `;
   }
@@ -253,6 +391,7 @@ function checkAnswer() {
     result.textContent = "Опитай отново!";
   }
 }
+
 </script>
 </body>
 </html>
