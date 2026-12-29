@@ -3,140 +3,284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087c58">
-<title>Учи Умно — учи с разбиране</title>
+<title>Учи Умно</title>
 <style>
-:root{--green:#087c58;--green2:#07513d;--mint:#e8f6ef;--ink:#173b32;--muted:#668078;--line:#d8e9df;--paper:#fff;--bg:#f3f8f5;--gold:#e4ad35;--shadow:0 12px 35px #123b2b12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.55}
-header{background:radial-gradient(circle at 85% 20%,#2ba879 0,transparent 30%),linear-gradient(125deg,#087c58,#064331);color:white;padding:26px max(20px,calc((100% - 1120px)/2)) 34px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-size:23px;font-weight:800;letter-spacing:.2px}.brand span{color:#b9f1d3}.profile{display:flex;align-items:center;gap:10px;background:#ffffff1c;border:1px solid #ffffff35;padding:8px 13px;border-radius:999px;font-size:14px}
-.hero{padding:42px 0 15px;max-width:760px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px}.hero p{font-size:17px;color:#e0f5e9;margin:0;max-width:650px}.hero-badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.hero-badges span{background:#ffffff1b;border:1px solid #ffffff35;border-radius:999px;padding:7px 12px;font-size:13px}
-main{max-width:1120px;margin:26px auto;padding:0 18px 50px}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}.sidebar,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.sidebar{padding:18px;position:sticky;top:15px}.side-title{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800;margin:3px 8px 10px}.navbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;color:var(--ink);padding:11px 12px;border-radius:11px;margin:3px 0;font-weight:650}.navbtn:hover,.navbtn.active{background:var(--mint);color:var(--green);transform:none}.content{min-width:0}.panel{padding:22px;margin-bottom:18px}.panel h2{margin:0 0 7px;font-size:21px;color:var(--green2)}.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
-select,input,button{font:inherit}select,input{border:1px solid #c9ded2;border-radius:11px;padding:11px 12px;background:white;color:var(--ink);max-width:100%}button{border:0;border-radius:11px;background:var(--green);color:white;padding:11px 15px;font-weight:700;cursor:pointer;transition:.15s}button:hover{background:var(--green2);transform:translateY(-1px)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8bd5b0;outline-offset:2px}.secondary{background:var(--mint);color:var(--green2)}.secondary:hover{background:#d4efdf}.danger{background:#fff0ee;color:#a33b2f}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:0 0 auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.tile{background:#f7fbf8;border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:var(--ink);min-height:75px}.tile strong{display:block;color:var(--green2)}.tile small{color:var(--muted)}.tile:hover,.tile.selected{background:var(--mint);border-color:#9bceb3;transform:translateY(-1px)}
-.hidden{display:none!important}.notice{padding:13px 15px;background:#fff8e7;border:1px solid #f1dfaa;border-radius:12px;color:#735516;font-size:14px}.success{background:#edf9f1;border-color:#b9e2c7;color:#21613b}.lesson{font-size:15px}.lesson h3{color:var(--green2);margin:18px 0 6px}.lesson h4{margin:13px 0 5px;color:#267554}.lesson p{margin:7px 0}.example{background:#f3faf6;border-left:4px solid #42a779;padding:12px 15px;border-radius:8px;margin:12px 0}.pill{display:inline-block;background:var(--mint);color:var(--green2);padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;margin:3px}
-.question{border:1px solid var(--line);border-radius:13px;padding:14px;margin:12px 0}.question p{font-weight:700;margin:0 0 9px}.option{display:block;padding:7px 0;font-weight:400}.option input{margin-right:7px}.result{font-weight:800;margin-top:12px}.map{display:flex;flex-direction:column;align-items:center;gap:10px;padding:15px;background:#f8fcf9;border-radius:14px;overflow:auto}.map-node{background:white;border:2px solid #9bcdb1;border-radius:13px;padding:10px 15px;text-align:center;min-width:150px;font-weight:700}.map-root{background:var(--green);color:white;border-color:var(--green)}.map-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;width:100%}.map-branch{display:flex;flex-direction:column;align-items:center;gap:8px}.connector{height:17px;border-left:2px solid #9bcdb1}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f5faf7;border-radius:13px;padding:13px}.stat strong{font-size:23px;color:var(--green2);display:block}.stat small{color:var(--muted)}.bar{height:9px;background:#e6efe9;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:#21a16b;width:0}.footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
-@media(max-width:780px){.layout{grid-template-columns:1fr}.sidebar{position:static}.sidebar nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side-title{grid-column:1/-1}.statgrid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:480px){header{padding:20px 17px 28px}.hero{padding-top:30px}.panel{padding:17px}.sidebar nav{grid-template-columns:1fr 1fr}.stat strong{font-size:19px}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f8f4;color:#173b32}
+header{background:linear-gradient(120deg,#087c58,#064331);color:white;padding:35px 7%;text-align:center}
+header h1{font-size:42px;margin:0}
+header p{font-size:18px}
+main{max-width:1100px;margin:25px auto;padding:15px}
+.panel{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #0000000d}
+h2{color:#087c58;margin-top:0}
+select,input{padding:12px;border:1px solid #cbded2;border-radius:9px;font-size:16px;max-width:100%}
+button{background:#087c58;color:white;border:0;border-radius:9px;padding:12px 17px;font-size:15px;font-weight:bold;cursor:pointer;margin:4px}
+button:hover{background:#064331}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tile{background:#e8f6ef;color:#07513d;text-align:left;width:100%;padding:16px;border:1px solid #cde5d7}
+.tile strong{display:block}
+.hidden{display:none}
+.lesson{line-height:1.7}
+.example{background:#e8f6ef;padding:14px;border-left:4px solid #087c58;border-radius:8px}
+.question{padding:14px;border:1px solid #d8e9df;border-radius:10px;margin:12px 0}
+.option{display:block;padding:6px}
+.map{display:flex;flex-direction:column;align-items:center;gap:12px}
+.maproot{background:#087c58;color:white;padding:15px;border-radius:12px;font-weight:bold}
+.mapbranches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%}
+.mapbranches div{background:#e8f6ef;padding:14px;border:1px solid #b8d9c5;border-radius:10px;text-align:center}
+footer{text-align:center;padding:25px;color:#668078}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div class="brand">🌿 Учи <span>Умно</span></div><div class="profile">👤 <span id="profileName">Моят профил</span> · 🔥 <b id="topStreak">0</b> дни</div></div>
- <div class="hero"><h1>Учи с разбиране.<br>Постигай повече.</h1><p>Твоето място за уроци, упражнения, тестове и идеи — от 1. до 12. клас.</p><div class="hero-badges"><span>📚 Учене по класове</span><span>🧠 Мисловни карти</span><span>🎯 Проверка на знанията</span></div></div>
+<h1>🌿 Учи Умно</h1>
+<p>Учи с разбиране. Постигай повече.</p>
+<p>Безплатно образование от 1. до 12. клас</p>
 </header>
 <main>
-<div class="layout">
-<aside class="sidebar">
- <div class="side-title">Навигация</div>
- <nav>
-  <button class="navbtn active" data-view="study">📚 Учене</button>
-  <button class="navbtn" data-view="quiz">📝 Тестове</button>
-  <button class="navbtn" data-view="mindmap">🧠 Мисловни карти</button>
-  <button class="navbtn" data-view="languages">🌍 Езици</button>
-  <button class="navbtn" data-view="books">📖 Учебници</button>
-  <button class="navbtn" data-view="profile">🏆 Профил</button>
- </nav>
- <div class="notice" style="margin-top:16px">💡 Учи по малко всеки ден. Постоянството е сила!</div>
-</aside>
-<div class="content">
-<section id="view-study">
- <div class="panel">
-  <h2>🎓 Избери своя клас</h2><p class="sub">Съдържанието и предметите се показват според избрания клас.</p>
-  <div class="row"><select id="grade"><option value="">Избери клас</option></select><span class="pill" id="gradeLabel">Няма избран клас</span></div>
- </div>
- <div class="panel"><h2>📚 Предмети</h2><p class="sub">Избери предмет, за да видиш темите.</p><div id="subjects" class="grid">Първо избери своя клас.</div></div>
- <div class="panel"><h2>📌 Теми</h2><p class="sub">Избери тема, урок или упражнение.</p><div id="topics" class="grid">Избери предмет.</div></div>
- <div class="panel"><h2>📖 Учебен материал</h2><div id="lesson" class="lesson">Избери предмет и тема, за да започнеш.</div></div>
+<div class="panel">
+<nav>
+<button onclick="show('study')">📚 Уроци</button>
+<button onclick="show('tests')">📝 Тестове</button>
+<button onclick="show('maps')">🧠 Мисловни карти</button>
+<button onclick="show('languages')">🌍 Езици</button>
+<button onclick="show('profile')">🏆 Профил</button>
+</nav>
+</div>
+
+<section id="study">
+<div class="panel">
+<h2>🎓 Избери клас</h2>
+<select id="grade" onchange="loadSubjects()">
+<option value="">Избери клас</option>
+</select>
+</div>
+<div class="panel">
+<h2>📚 Предмети</h2>
+<div id="subjects" class="grid">Избери клас.</div>
+</div>
+<div class="panel">
+<h2>📌 Теми</h2>
+<div id="topics" class="grid">Избери предмет.</div>
+</div>
+<div class="panel">
+<h2>📖 Урок</h2>
+<div id="lesson" class="lesson">Избери тема.</div>
+</div>
 </section>
-<section id="view-quiz" class="hidden"><div class="panel"><h2>📝 Тестове</h2><p class="sub">Тестът съдържа 20 въпроса и се оценява автоматично.</p><div class="row"><select id="quizGrade"><option value="">Избери клас</option></select><select id="quizSubject"><option value="">Избери предмет</option></select><button id="startQuiz">Започни примерен тест</button></div><div id="quizArea"></div></div></section>
-<section id="view-mindmap" class="hidden"><div class="panel"><h2>🧠 Мисловна карта</h2><p class="sub">Избери клас и предмет. Картата показва основните части на темата като свързани разклонения.</p><div class="row"><select id="mapGrade"><option value="">Избери клас</option></select><select id="mapSubject"><option value="">Избери предмет</option></select><button id="makeMap">Покажи карта</button></div><div id="mapArea" style="margin-top:15px"></div></div></section>
-<section id="view-languages" class="hidden"><div class="panel"><h2>🌍 Чужди езици</h2><p class="sub">Избери език и ниво, за да упражняваш думи и основни изрази.</p><div class="row"><select id="language"><option>Английски</option><option>Немски</option><option>Френски</option><option>Испански</option><option>Италиански</option></select><select id="level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select><button id="showLanguage">Отвори материала</button></div><div id="languageArea" style="margin-top:15px"></div></div></section>
-<section id="view-books" class="hidden"><div class="panel"><h2>📖 Учебници и учебни материали</h2><p class="sub">Използвай официални и разрешени източници. Не качваме копия на защитени учебници без разрешение.</p><div class="notice">Този раздел е подготвен за добавяне на конкретни учебници и издателства. Наличието и достъпът трябва да се проверяват за всеки материал.</div><h3>Полезни официални места</h3><ul><li><a href="https://mon.bg/" target="_blank" rel="noopener">Министерство на образованието и науката</a> — учебни програми и информация.</li><li><a href="https://e-prosveta.bg/" target="_blank" rel="noopener">е-просвета</a> — дигитални учебни ресурси според условията на платформата.</li><li><a href="https://www.anubis-bulvest.com/" target="_blank" rel="noopener">Анубис–Булвест</a> — издателски материали.</li></ul></div></section>
-<section id="view-profile" class="hidden"><div class="panel"><h2>🏆 Моят профил</h2><p class="sub">Името и напредъкът се пазят локално в този браузър.</p><div class="row"><input id="nameInput" maxlength="24" placeholder="Как да те наричаме?"><button id="saveName">Запази</button></div><div class="statgrid" style="margin-top:18px"><div class="stat"><strong id="streakStat">0</strong><small>🔥 Дневна поредица</small></div><div class="stat"><strong id="pointsStat">0</strong><small>⭐ Точки</small></div><div class="stat"><strong id="testsStat">0</strong><small>📝 Завършени тестове</small></div></div><h3>Награда за постоянство</h3><div id="crown" class="notice">👑 Продължавай да учиш — голямата корона със зелени рубини те очаква след 365 дни!</div><h3 style="margin-top:22px">Напредък</h3><div class="bar"><span id="progressBar"></span></div><p id="progressText" class="sub">0 от 365 дни</p><button class="secondary" id="markToday">Отбележи, че учих днес</button></div></section>
-</div></div>
-<div class="footer">© 2026 Учи Умно · Образование с любопитство и постоянство.</div>
+
+<section id="tests" class="hidden">
+<div class="panel">
+<h2>📝 Тестове</h2>
+<select id="testGrade"></select>
+<select id="testSubject"></select>
+<button onclick="startTest()">Започни тест</button>
+<div id="testArea"></div>
+</div>
+</section>
+
+<section id="maps" class="hidden">
+<div class="panel">
+<h2>🧠 Мисловни карти</h2>
+<select id="mapSubject"></select>
+<button onclick="makeMap()">Създай карта</button>
+<div id="mapArea"></div>
+</div>
+</section>
+
+<section id="languages" class="hidden">
+<div class="panel">
+<h2>🌍 Чужди езици</h2>
+<select id="language">
+<option>Английски</option>
+<option>Немски</option>
+<option>Френски</option>
+</select>
+<select id="level">
+<option>A1</option><option>A2</option><option>B1</option><option>B2</option>
+</select>
+<button onclick="languageLesson()">Отвори</button>
+<div id="languageArea"></div>
+</div>
+</section>
+
+<section id="profile" class="hidden">
+<div class="panel">
+<h2>🏆 Моят профил</h2>
+<input id="studentName" placeholder="Твоето име">
+<button onclick="saveName()">Запази</button>
+<h3>🔥 Дневна поредица: <span id="streak">0</span> дни</h3>
+<h3>⭐ Точки: <span id="points">0</span></h3>
+<div id="reward">👑 След 365 дни те очаква корона със зелени рубини!</div>
+</div>
+</section>
 </main>
+<footer>© 2026 Учи Умно — Безплатно образование за всички.</footer>
+
 <script>
-const subjectsByGrade={
-1:["Български език","Математика","Родинознание","Музика","Изобразително изкуство","Технологии и предприемачество","Физическо възпитание и спорт"],
-2:["Български език","Математика","Родинознание","Музика","Изобразително изкуство","Технологии и предприемачество","Физическо възпитание и спорт"],
-3:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика","Изобразително изкуство","Технологии и предприемачество","Физическо възпитание и спорт"],
-4:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика","Изобразително изкуство","Технологии и предприемачество","Физическо възпитание и спорт"],
-5:["Български език и литература","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране и информационни технологии","Музика","Изобразително изкуство","Технологии и предприемачество","Физическо възпитание и спорт"],
-6:["Български език и литература","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране и информационни технологии","Музика","Изобразително изкуство","Технологии и предприемачество","Физическо възпитание и спорт"],
-7:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Информационни технологии","Чужд език","Музика","Изобразително изкуство","Физическо възпитание и спорт"],
-8:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Информационни технологии","Чужд език","Философия","Физическо възпитание и спорт"],
-9:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Информационни технологии","Чужд език","Философия","Гражданско образование","Физическо възпитание и спорт"],
-10:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Информационни технологии","Чужд език","Философия","Гражданско образование","Физическо възпитание и спорт"],
-11:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Информационни технологии","Чужд език","Философия","Гражданско образование","Физическо възпитание и спорт"],
-12:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология и здравно образование","Физика и астрономия","Химия и опазване на околната среда","Информационни технологии","Чужд език","Философия","Гражданско образование","Физическо възпитание и спорт"]
+const subjects={
+1:["Български език","Математика","Родинознание","Музика","Изобразително изкуство","Технологии и предприемачество"],
+2:["Български език","Математика","Родинознание","Музика","Изобразително изкуство","Технологии и предприемачество"],
+3:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика","Изобразително изкуство"],
+4:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика","Изобразително изкуство"],
+5:["Български език и литература","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране"],
+6:["Български език и литература","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране"],
+7:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
+8:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
+9:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
+10:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
+11:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
+12:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"]
 };
-const topicSets={
-"Математика":["Числа и действия","Дроби и десетични числа","Проценти и пропорции","Изрази и уравнения","Геометрични фигури","Мерни единици","Задачи за упражнение","Преговор"],
-"Български език":["Звукове и букви","Думи и значение","Части на речта","Изречение и пунктуация","Правопис","Упражнения","Преговор"],
-"Български език и литература":["Езикови правила","Граматика и правопис","Текст и общуване","Литературни произведения","Герои и теми","Упражнения","Преговор"],
-"История и цивилизации":["Исторически източници и време","Общества и държави","Важни събития и личности","Култура и религия","Преговор"],
-"География и икономика":["Географска карта и глобус","Природа и климат","Население и селища","Стопанство","Региони и държави","Преговор"],
-"Човекът и природата":["Живата и неживата природа","Вещества и свойства","Сили и движение","Земя и космос","Опазване на природата","Преговор"],
-"Биология и здравно образование":["Клетка и организми","Растения","Животни","Човешко тяло и здраве","Екосистеми","Преговор"],
-"Физика и астрономия":["Физични величини и измерване","Движение и сили","Енергия","Топлинни явления","Светлина и звук","Преговор"],
-"Химия и опазване на околната среда":["Вещества и смеси","Химични елементи","Химични съединения","Химични реакции","Безопасност и околна среда","Преговор"],
-"Човекът и обществото":["Минало и исторически източници","България и нейните съседи","Общество и култура","Преговор"],
-"Човекът и природата (начален етап)":["Живата природа","Неживата природа","Човекът и здравето","Природата около нас"],
-"Родинознание":["Моето семейство и училище","Моят роден край","Природата около нас","Правила за безопасност"],
-"Музика":["Звуци и музикални инструменти","Ритъм и мелодия","Пеене и слушане"],
-"Изобразително изкуство":["Цветове и форми","Рисуване и композиция","Материали и техники"],
-"Технологии и предприемачество":["Материали и инструменти","Проектиране и изработка","Идеи и работа в екип"],
-"Физическо възпитание и спорт":["Двигателни умения","Игри и спорт","Здраве и безопасност"],
-"Компютърно моделиране и информационни технологии":["Дигитални устройства","Информация и безопасност","Алгоритми и моделиране"],
-"Информационни технологии":["Информация и дигитални устройства","Работа с документи","Алгоритми и програмиране","Безопасност в интернет"],
-"Чужд език":["Думи и изрази","Граматика","Четене с разбиране","Писане и общуване"],
-"Философия":["Човекът и светът","Мислене и аргументи","Ценности и избор"],
-"Гражданско образование":["Права и отговорности","Демокрация и институции","Общество и гражданско участие"]
+
+const topics={
+"Математика":["Числа и действия","Дроби","Проценти","Степени","Уравнения","Геометрия"],
+"Български език":["Звукове и букви","Части на речта","Изречение","Правопис","Пунктуация"],
+"Български език и литература":["Граматика","Правопис","Литература","Текст и общуване"],
+"История и цивилизации":["Исторически източници","Древни цивилизации","Средновековие","Българска история"],
+"География и икономика":["Географска карта","Природа","Климат","Население","Държави"],
+"Човекът и природата":["Вещества","Сили","Движение","Живи организми","Земя и космос"],
+"Биология":["Клетка","Растения","Животни","Човешко тяло"],
+"Физика":["Физични величини","Сили","Движение","Енергия"],
+"Химия":["Химични елементи","Вещества","Смеси","Химични реакции"]
 };
-const genericTopics=["Въведение и основни понятия","Нови знания","Примери от живота","Упражнения","Преговор"];
-const $=id=>document.getElementById(id);
-function fillGrades(id){for(let i=1;i<=12;i++){let o=document.createElement("option");o.value=i;o.textContent=i+". клас";$(id).appendChild(o)}}
-["grade","quizGrade","mapGrade"].forEach(fillGrades);
-function subjectsFor(g){return subjectsByGrade[g]||[]}
-function populateSelect(id,items,placeholder){let el=$(id);el.innerHTML=`<option value="">${placeholder}</option>`;items.forEach(x=>{let o=document.createElement("option");o.value=x;o.textContent=x;el.appendChild(o)})}
-function renderSubjects(){let g=$("grade").value,box=$("subjects");$("gradeLabel").textContent=g?g+". клас":"Няма избран клас";$("topics").innerHTML="Избери предмет.";$("lesson").textContent="Избери предмет и тема, за да започнеш.";box.innerHTML="";if(!g){box.textContent="Първо избери своя клас.";return}subjectsFor(g).forEach(s=>{let b=document.createElement("button");b.className="tile";b.innerHTML=`<strong>${escapeHTML(s)}</strong><small>Отвори темите →</small>`;b.onclick=()=>renderTopics(s,g);box.appendChild(b)})}
-function renderTopics(subject,g){$("topics").innerHTML="";$("lesson").innerHTML=`<p class="sub">Избран предмет: ${escapeHTML(subject)} · ${g}. клас</p>Избери тема.`;let topics=topicSets[subject]||genericTopics;topics.forEach(t=>{let b=document.createElement("button");b.className="tile";b.innerHTML=`<strong>${escapeHTML(t)}</strong><small>Урок и упражнения →</small>`;b.onclick=()=>renderLesson(subject,t,g);$("topics").appendChild(b)});let test=document.createElement("button");test.className="tile";test.innerHTML="<strong>📝 Тест с 20 въпроса</strong><small>Провери знанията си →</small>";test.onclick=()=>{showView("quiz");$("quizGrade").value=g;populateSelect("quizSubject",subjectsFor(g),"Избери предмет");$("quizSubject").value=subject;};$("topics").appendChild(test)}
-const lessonLibrary={
-"Математика|Числа и действия":{intro:"Числата ни помагат да описваме количества и да извършваме пресмятания.",parts:["Събиране и изваждане","Умножение и деление","Ред на действията"],example:"При 8 + 3 × 2 първо умножаваме: 8 + 6 = 14."},
-"Математика|Проценти и пропорции":{intro:"Процентът е една стотна част от цялото. Записваме го със знака %.",parts:["1% = 1/100 = 0,01","За да намерим p% от число a, пресмятаме a × p / 100","Пропорцията е равенство на две отношения."],example:"20% от 150 = 150 × 20 / 100 = 30."},
-"Математика|Обикновени дроби":{intro:"Обикновената дроб представя част от едно цяло. Тя има числител и знаменател.",parts:["Числителят е над дробната черта.","Знаменателят е под дробната черта и не може да бъде нула.","При еднакви знаменатели събираме числителите."],example:"2/7 + 3/7 = 5/7."},
-"Български език|Изречение и пунктуация":{intro:"Изречението е дума или група от думи, които изразяват завършена мисъл.",parts:["Съобщителното изречение завършва с точка.","Въпросителното изречение завършва с въпросителен знак.","Подбудителното изречение може да завършва с удивителен знак."],example:"Днес имаме час. Кога започва урокът?"},
-"История и цивилизации|Исторически източници и време":{intro:"Историята изучава миналото на хората и обществата.",parts:["Писмени източници — документи, летописи и писма.","Веществени източници — сгради, оръдия и предмети.","Устни източници — разкази, предания и спомени."],example:"Стара монета е веществен исторически източник."},
-"География и икономика|Географска карта и глобус":{intro:"Глобусът е умален модел на Земята, а географската карта е нейно изображение върху равнина.",parts:["Екваторът разделя Земята на Северно и Южно полукълбо.","Мащабът показва колко пъти разстоянията са намалени.","Легендата обяснява използваните условни знаци."],example:"Синьото на много карти означава водни обекти."}
+
+for(let i=1;i<=12;i++){
+document.getElementById("grade").add(new Option(i+". клас",i));
+document.getElementById("testGrade").add(new Option(i+". клас",i));
+}
+
+function show(id){
+["study","tests","maps","languages","profile"].forEach(x=>document.getElementById(x).classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+
+function loadSubjects(){
+let g=document.getElementById("grade").value;
+let box=document.getElementById("subjects");
+box.innerHTML="";
+document.getElementById("topics").innerHTML="Избери предмет.";
+document.getElementById("lesson").innerHTML="Избери тема.";
+if(!g)return;
+subjects[g].forEach(s=>{
+let b=document.createElement("button");
+b.className="tile";
+b.textContent=s;
+b.onclick=()=>loadTopics(s);
+box.appendChild(b);
+});
+}
+
+let currentSubject="";
+function loadTopics(s){
+currentSubject=s;
+let box=document.getElementById("topics");
+box.innerHTML="";
+(topics[s]||["Въведение","Основни знания","Упражнения"]).forEach(t=>{
+let b=document.createElement("button");
+b.className="tile";
+b.textContent=t;
+b.onclick=()=>loadLesson(s,t);
+box.appendChild(b);
+});
+}
+
+function loadLesson(s,t){
+let g=document.getElementById("grade").value;
+let content={
+"Числа и действия":"Числата използваме, за да броим, измерваме и пресмятаме. Основните действия са събиране, изваждане, умножение и деление.",
+"Проценти":"Процент означава една стотна част от цялото. За да намерим 20% от 100, пресмятаме 100 × 20 : 100 = 20.",
+"Дроби":"Дробта показва част от едно цяло. Числителят е отгоре, а знаменателят — отдолу.",
+"Исторически източници":"Историческите източници ни помагат да научим за миналото. Те могат да бъдат писмени, веществени и устни.",
+"Географска карта":"Географската карта представя земната повърхност върху равнина. Легендата обяснява условните знаци."
 };
-function renderLesson(subject,topic,g){let data=lessonLibrary[subject+"|"+topic];let html=`<span class="pill">${g}. клас</span><span class="pill">${escapeHTML(subject)}</span><h3>${escapeHTML(topic)}</h3>`;if(data){html+=`<p>${data.intro}</p><h4>Основни знания</h4><ul>${data.parts.map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul><div class="example"><b>Пример:</b> ${escapeHTML(data.example)}</div>`}else{html+=`<div class="notice">Това е структурата на урока. Пълният материал за тази тема трябва да бъде разработен и проверен спрямо учебната програма и използвания учебник.</div><h4>Какво ще съдържа урокът</h4><ul><li>Обяснение на основните понятия.</li><li>Примери, съобразени с класа.</li><li>Илюстрации и важни факти.</li><li>Задачи за самостоятелна работа с решения.</li></ul>`}html+=`<h4>Самопроверка</h4><p>Обясни със свои думи най-важната идея от урока. След това отвори теста с 20 въпроса.</p><button onclick="openQuiz('${escapeAttr(g)}','${escapeAttr(subject)}')">Започни теста</button>`;$("lesson").innerHTML=html;markStudy()}
-function openQuiz(g,s){showView("quiz");$("quizGrade").value=g;populateSelect("quizSubject",subjectsFor(g),"Избери предмет");$("quizSubject").value=s}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function escapeAttr(s){return String(s).replace(/['"\\]/g,"")}
-function showView(name){document.querySelectorAll('[id^="view-"]').forEach(x=>x.classList.add("hidden"));$("view-"+name).classList.remove("hidden");document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.view===name));window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
-$("grade").addEventListener("change",renderSubjects);
-$("quizGrade").addEventListener("change",()=>populateSelect("quizSubject",subjectsFor($("quizGrade").value),"Избери предмет"));
-$("mapGrade").addEventListener("change",()=>populateSelect("mapSubject",subjectsFor($("mapGrade").value),"Избери предмет"));
-const quizBank={
-"Математика":[["Колко е 7 + 5?",["10","12","13","14"],1],["Колко е 9 × 4?",["32","36","40"," onver"],1],["Колко е 50% от 80?",["20","30","40","50"],2],["Коя дроб е равна на 1/2?",["2/3","2/4","3/4","1/3"],1],["Колко е 3²?",["6","8","9","12"],2],["Колко е 100 : 4?",["20","25","30","40"],1],["Кое число е отрицателно?",["0","4","-3","8"],2],["Колко е 0,5 + 0,5?",["0,5","1","1,5","2"],1],["Колко страни има шестоъгълник?",["5","6","7","8"],1],["Колко е 10% от 200?",["10","20","30","40"],1],["Кое е просто число?",["9","15","17","21"],2],["Колко е 3 × (4 + 2)?",["14","18","20","24"],1],["Колко минути са 2 часа?",["60","90","120","180"],2],["Кое е най-голямо?",["0,2","0,5","0,15","0,05"],1],["Периметър на квадрат със страна 3 cm?",["6 cm","9 cm","12 cm","15 cm"],2],["Колко е 1/4 от 20?",["4","5","6","8"],1],["Кое число е четно?",["7","11","14","17"],2],["Колко е 6²?",["12","18","36","42"],2],["Колко е 1,2 + 0,8?",["1","1,8","2","2,2"],2],["Колко градуса е правият ъгъл?",["45°","90°","180°","360°"],1]],
-"Български език и литература":[["Коя дума е съществително име?",["тичам","красив","книга","бързо"],2],["Кое изречение задава въпрос?",["Днес е слънчево.","Къде отиваш?","Ела тук!","Колко е хубаво."],1],["Коя дума е глагол?",["пиша","син","маса","висок"],0],["Кой знак завършва въпросително изречение?",[".","!","?",":"],2],["Кое е прилагателно име?",["пее","син","ученик","вчера"],1]]
+let text=content[t]||"В този урок ще научиш основните понятия по темата. Ще добавим подробни обяснения, примери, илюстрации и задачи.";
+document.getElementById("lesson").innerHTML="<span>Урок · "+g+". клас</span><h3>"+s+" — "+t+"</h3><p>"+text+"</p><div class='example'><b>Важно:</b> Прочети внимателно обяснението и опитай да го разкажеш със свои думи.</div><button onclick='addPoint()'>Отбележи урока като прочетен ⭐</button>";
+}
+
+let quiz=[
+["Колко е 7 + 5?",["10","12","13","14"],1],
+["Колко е 9 × 4?",["32","36","40","44"],1],
+["Колко е 50% от 80?",["20","30","40","50"],2],
+["Коя дроб е равна на 1/2?",["2/3","2/4","3/4","1/3"],1],
+["Колко е 3²?",["6","8","9","12"],2],
+["Колко е 100 : 4?",["20","25","30","40"],1],
+["Колко страни има шестоъгълник?",["5","6","7","8"],1],
+["Колко е 10% от 200?",["10","20","30","40"],1],
+["Кое е просто число?",["9","15","17","21"],2],
+["Колко градуса е правият ъгъл?",["45°","90°","180°","360°"],1]
+];
+
+function startTest(){
+let html="<form id='quizForm'>";
+quiz.forEach((q,i)=>{
+html+="<div class='question'><b>"+(i+1)+". "+q[0]+"</b>";
+q[1].forEach((a,j)=>html+="<label class='option'><input type='radio' name='q"+i+"' value='"+j+"'> "+a+"</label>");
+html+="</div>";
+});
+html+="<button type='submit'>Провери отговорите</button></form><div id='result'></div>";
+document.getElementById("testArea").innerHTML=html;
+document.getElementById("quizForm").onsubmit=function(e){
+e.preventDefault();
+let score=0;
+quiz.forEach((q,i)=>{
+let a=document.querySelector("input[name=q"+i+"]:checked");
+if(a&&Number(a.value)===q[2])score++;
+});
+document.getElementById("result").innerHTML="<h3>Резултат: "+score+" от "+quiz.length+"</h3>";
+addPoint(score);
 };
-function startQuiz(){let g=$("quizGrade").value,s=$("quizSubject").value,area=$("quizArea");if(!g||!s){area.innerHTML='<p class="notice">Първо избери клас и предмет.</p>';return}let bank=quizBank[s]||[];let questions=[];for(let i=0;i<20;i++){if(bank[i%bank.length])questions.push(bank[i%bank.length]);else questions.push([`Примерен въпрос ${i+1}: коя стъпка е най-подходяща при изучаване на нова тема?`,["Да прочета внимателно условието и обяснението","Да пропусна темата","Да избера на случаен принцип","Да не проверя отговора"],0])}area.innerHTML=`<div class="notice">Това е демонстрационен тест. Въпросите, които още не са разработени по учебната програма, са обозначени като примерни.</div><form id="quizForm">${questions.map((q,i)=>`<div class="question"><p>${i+1}. ${escapeHTML(q[0])}</p>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${escapeHTML(o)}</label>`).join("")}</div>`).join("")}<button type="submit">Провери теста</button></form><div id="quizResult" class="result"></div>`;$("quizForm").addEventListener("submit",e=>{e.preventDefault();let score=0;questions.forEach((q,i)=>{let chosen=document.querySelector(`input[name="q${i}"]:checked`);if(chosen&&Number(chosen.value)===q[2])score++});$("quizResult").textContent=`Резултат: ${score} от 20 (${Math.round(score/20*100)}%).`;state.points=(state.points||0)+score;state.tests=(state.tests||0)+1;saveState();updateProfile()})}
-$("startQuiz").addEventListener("click",startQuiz);
-$("makeMap").addEventListener("click",()=>{let g=$("mapGrade").value,s=$("mapSubject").value;if(!g||!s){$("mapArea").innerHTML='<div class="notice">Избери клас и предмет.</div>';return}let topics=(topicSets[s]||genericTopics).slice(0,5);$("mapArea").innerHTML=`<div class="map"><div class="map-node map-root">${escapeHTML(s)} · ${g}. клас</div><div class="connector"></div><div class="map-branches">${topics.map((t,i)=>`<div class="map-branch"><div class="connector"></div><div class="map-node">${escapeHTML(t)}</div><small style="color:var(--muted)">Основна тема ${i+1}</small></div>`).join("")}</div></div>`});
-const languageContent={"Английски":["hello — здравей","good morning — добро утро","please — моля","thank you — благодаря","How are you? — Как си?"],"Немски":["Hallo — здравей","Guten Morgen — добро утро","Bitte — моля","Danke — благодаря","Wie geht es dir? — Как си?"],"Френски":["Bonjour — здравей","Bonsoir — добър вечер","S'il vous plaît — моля","Merci — благодаря","Comment ça va? — Как си?"],"Испански":["Hola — здравей","Buenos días — добро утро","Por favor — моля","Gracias — благодаря","¿Cómo estás? — Как си?"],"Италиански":["Ciao — здравей","Buongiorno — добро утро","Per favore — моля","Grazie — благодаря","Come stai? — Как си?"]};
-$("showLanguage").addEventListener("click",()=>{let l=$("language").value,level=$("level").value;$("languageArea").innerHTML=`<span class="pill">${escapeHTML(l)}</span><span class="pill">Ниво ${level}</span><h3>Основни думи и изрази</h3><ul>${languageContent[l].map(x=>`<li>${escapeHTML(x)}</li>`).join("")}</ul><div class="notice">Това е начален примерен материал. Пълните програми A1–B2 ще се изграждат поотделно за всеки език и ниво.</div>`});
-let state={name:"",points:0,tests:0,streak:0,lastStudy:""};try{state={...state,...JSON.parse(localStorage.getItem("uchiUmnoState")||"{}")}}catch(e){}
-function saveState(){try{localStorage.setItem("uchiUmnoState",JSON.stringify(state))}catch(e){}}
-function dayKey(){let d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
-function markStudy(){if(state.lastStudy!==dayKey()){let yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);let y=`${yesterday.getFullYear()}-${yesterday.getMonth()+1}-${yesterday.getDate()}`;state.streak=state.lastStudy===y?(state.streak||0)+1:1;state.lastStudy=dayKey();saveState();updateProfile()}}
-function updateProfile(){$("profileName").textContent=state.name||"Моят профил";$("topStreak").textContent=state.streak||0;$("streakStat").textContent=state.streak||0;$("pointsStat").textContent=state.points||0;$("testsStat").textContent=state.tests||0;$("progressBar").style.width=Math.min(100,(state.streak||0)/365*100)+"%";$("progressText").textContent=`${state.streak||0} от 365 дни`;if((state.streak||0)>=365){$("crown").innerHTML="👑💚 Корона със зелени рубини — постигна 365 дни постоянство!";$("crown").className="notice success"}}
-$("saveName").addEventListener("click",()=>{state.name=$("nameInput").value.trim().slice(0,24);saveState();updateProfile()});
-$("markToday").addEventListener("click",()=>{markStudy();$("crown").textContent=state.streak>=365?"Поздравления! Постигна 365 дни!":"Днешният учебен ден е отбелязан. Продължавай!";});
-updateProfile();
+}
+
+function makeMap(){
+let s=document.getElementById("mapSubject").value;
+let list=topics[s]||["Основни понятия","Важни факти","Примери","Упражнения"];
+document.getElementById("mapArea").innerHTML="<div class='map'><div class='maproot'>"+s+"</div><div class='mapbranches'>"+list.map(x=>"<div>"+x+"</div>").join("")+"</div></div>";
+}
+Object.keys(topics).forEach(s=>{
+document.getElementById("mapSubject").add(new Option(s,s));
+document.getElementById("testSubject").add(new Option(s,s));
+});
+
+const languageWords={
+"Английски":["Hello — Здравей","Good morning — Добро утро","Thank you — Благодаря","Please — Моля","Goodbye — Довиждане"],
+"Немски":["Hallo — Здравей","Guten Morgen — Добро утро","Danke — Благодаря","Bitte — Моля","Auf Wiedersehen — Довиждане"],
+"Френски":["Bonjour — Здравей","Merci — Благодаря","S'il vous plaît — Моля","Au revoir — Довиждане","Bonsoir — Добър вечер"]
+};
+function languageLesson(){
+let l=document.getElementById("language").value;
+let level=document.getElementById("level").value;
+document.getElementById("languageArea").innerHTML="<h3>"+l+" · "+level+"</h3><ul>"+languageWords[l].map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+}
+
+let points=Number(localStorage.getItem("points")||0);
+let streak=Number(localStorage.getItem("streak")||0);
+let last=localStorage.getItem("lastStudy")||"";
+function addPoint(n=1){
+points+=n;
+localStorage.setItem("points",points);
+document.getElementById("points").textContent=points;
+}
+function saveName(){
+localStorage.setItem("studentName",document.getElementById("studentName").value);
+alert("Името е запазено!");
+}
+function updateStreak(){
+let today=new Date().toDateString();
+if(last!==today){
+let yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+if(last===yesterday.toDateString())streak++;
+else streak=1;
+last=today;
+localStorage.setItem("lastStudy",last);
+localStorage.setItem("streak",streak);
+}
+document.getElementById("streak").textContent=streak;
+document.getElementById("points").textContent=points;
+if(streak>=365)document.getElementById("reward").innerHTML="👑💚 Корона със зелени рубини! 365 дни постоянство!";
+}
+updateStreak();
 </script>
 </body>
 </html>
