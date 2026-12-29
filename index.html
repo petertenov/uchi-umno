@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -6,175 +7,180 @@
 <title>Учи Умно</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f8f4;color:#173b32}
-header{background:linear-gradient(120deg,#087c58,#064331);color:white;padding:35px 7%;text-align:center}
-header h1{font-size:42px;margin:0}
-header p{font-size:18px}
-main{max-width:1100px;margin:25px auto;padding:15px}
-.panel{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #0000000d}
-h2{color:#087c58;margin-top:0}
-select,input{padding:12px;border:1px solid #cbded2;border-radius:9px;font-size:16px;max-width:100%}
-button{background:#087c58;color:white;border:0;border-radius:9px;padding:12px 17px;font-size:15px;font-weight:bold;cursor:pointer;margin:4px}
-button:hover{background:#064331}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.tile{background:#e8f6ef;color:#07513d;text-align:left;width:100%;padding:16px;border:1px solid #cde5d7}
-.tile strong{display:block}
-.hidden{display:none}
-.lesson{line-height:1.7}
-.example{background:#e8f6ef;padding:14px;border-left:4px solid #087c58;border-radius:8px}
-.question{padding:14px;border:1px solid #d8e9df;border-radius:10px;margin:12px 0}
-.option{display:block;padding:6px}
-.map{display:flex;flex-direction:column;align-items:center;gap:12px}
-.maproot{background:#087c58;color:white;padding:15px;border-radius:12px;font-weight:bold}
-.mapbranches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;width:100%}
-.mapbranches div{background:#e8f6ef;padding:14px;border:1px solid #b8d9c5;border-radius:10px;text-align:center}
-footer{text-align:center;padding:25px;color:#668078}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f7f2;color:#183b2b}
+header{background:#087b45;color:white;padding:25px;text-align:center}
+header h1{margin:0;font-size:32px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px;background:white}
+button,select{cursor:pointer;font-size:16px;border:0;border-radius:9px;padding:12px}
+nav button{background:#e2f3e8;color:#12643a}
+nav button:hover,.subject:hover,.topic:hover{background:#bce8cb}
+main{max-width:1000px;margin:25px auto;padding:15px}
+.panel{background:white;border-radius:15px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px #0000000d}
+h2{color:#087b45}
+select{background:#e5f4e9;border:1px solid #b6d8c1}
+#subjects,#topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.subject{background:#087b45;color:white}
+.topic{background:#e4f4e9;color:#155d37}
+#lesson{line-height:1.7}
+#lesson h3{color:#087b45}
+.small{color:#648071;font-size:14px}
+footer{text-align:center;padding:25px;color:#648071}
+button:focus,select:focus{outline:3px solid #9bd9b2}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🌿 Учи Умно</h1>
-<p>Учи с разбиране. Постигай повече.</p>
-<p>Безплатно образование от 1. до 12. клас</p>
+<h1>📚 Учи Умно</h1>
+<p>Учи лесно. Учи умно. Успявай!</p>
 </header>
-<main>
-<div class="panel">
+
 <nav>
-<button onclick="show('study')">📚 Уроци</button>
-<button onclick="show('tests')">📝 Тестове</button>
-<button onclick="show('maps')">🧠 Мисловни карти</button>
-<button onclick="show('languages')">🌍 Езици</button>
-<button onclick="show('profile')">🏆 Профил</button>
+<button onclick="goHome()">🏠 Начало</button>
+<button onclick="showAllSubjects()">📚 Предмети</button>
+<button onclick="showAbout()">ℹ️ За сайта</button>
 </nav>
-</div>
 
-<section id="study">
-<div class="panel">
-<h2>🎓 Избери клас</h2>
-<select id="grade" onchange="loadSubjects()">
-<option value="">Избери клас</option>
+<main>
+<section class="panel">
+<h2>Избери своя клас</h2>
+<select id="grade" onchange="showAllSubjects()">
+<option value="1">1. клас</option>
+<option value="2">2. клас</option>
+<option value="3">3. клас</option>
+<option value="4">4. клас</option>
+<option value="5">5. клас</option>
+<option value="6" selected>6. клас</option>
+<option value="7">7. клас</option>
+<option value="8">8. клас</option>
+<option value="9">9. клас</option>
+<option value="10">10. клас</option>
+<option value="11">11. клас</option>
+<option value="12">12. клас</option>
 </select>
-</div>
-<div class="panel">
+</section>
+
+<section class="panel">
 <h2>📚 Предмети</h2>
-<div id="subjects" class="grid">Избери клас.</div>
-</div>
-<div class="panel">
-<h2>📌 Теми</h2>
-<div id="topics" class="grid">Избери предмет.</div>
-</div>
-<div class="panel">
-<h2>📖 Урок</h2>
-<div id="lesson" class="lesson">Избери тема.</div>
-</div>
+<div id="subjects"></div>
 </section>
 
-<section id="tests" class="hidden">
-<div class="panel">
-<h2>📝 Тестове</h2>
-<select id="testGrade"></select>
-<select id="testSubject"></select>
-<button onclick="startTest()">Започни тест</button>
-<div id="testArea"></div>
-</div>
+<section class="panel">
+<h2>📖 Теми</h2>
+<div id="topics">Първо избери предмет.</div>
 </section>
 
-<section id="maps" class="hidden">
-<div class="panel">
-<h2>🧠 Мисловни карти</h2>
-<select id="mapSubject"></select>
-<button onclick="makeMap()">Създай карта</button>
-<div id="mapArea"></div>
-</div>
-</section>
-
-<section id="languages" class="hidden">
-<div class="panel">
-<h2>🌍 Чужди езици</h2>
-<select id="language">
-<option>Английски</option>
-<option>Немски</option>
-<option>Френски</option>
-</select>
-<select id="level">
-<option>A1</option><option>A2</option><option>B1</option><option>B2</option>
-</select>
-<button onclick="languageLesson()">Отвори</button>
-<div id="languageArea"></div>
-</div>
-</section>
-
-<section id="profile" class="hidden">
-<div class="panel">
-<h2>🏆 Моят профил</h2>
-<input id="studentName" placeholder="Твоето име">
-<button onclick="saveName()">Запази</button>
-<h3>🔥 Дневна поредица: <span id="streak">0</span> дни</h3>
-<h3>⭐ Точки: <span id="points">0</span></h3>
-<div id="reward">👑 След 365 дни те очаква корона със зелени рубини!</div>
-</div>
+<section class="panel">
+<h2>📝 Урок</h2>
+<div id="lesson">Избери тема, за да започнеш да учиш.</div>
 </section>
 </main>
+
 <footer>© 2026 Учи Умно — Безплатно образование за всички.</footer>
 
 <script>
-const subjects = {
-  "Български език": ["Звукове и букви", "Части на речта", "Изречение"],
-  "Математика": ["Естествени числа", "Дроби", "Геометрични фигури"],
-  "Човекът и природата": ["Вещества", "Тела", "Сили"],
-  "Технологии и предприемачество": ["Материали", "Технологии", "Проекти"],
-  "История": ["Средновековна България", "Византия", "Българско общество"],
-  "География": ["Европа", "Природни области", "Население"],
-  "Компютърно моделиране": ["Алгоритми", "Програмиране", "Дигитална информация"],
-  "Изобразително изкуство": ["Цветове", "Композиция", "Перспектива"],
-  "Музика": ["Музикални инструменти", "Ритъм", "Народна музика"],
-  "Физическо възпитание": ["Спортни игри", "Двигателни умения", "Здраве"]
+const subjectsByGrade = {
+1:["Български език","Математика","Околен свят","Технологии и предприемачество","Изобразително изкуство","Музика","Физическо възпитание"],
+2:["Български език","Математика","Околен свят","Технологии и предприемачество","Изобразително изкуство","Музика","Физическо възпитание"],
+3:["Български език","Математика","Човекът и обществото","Човекът и природата","Технологии и предприемачество","Изобразително изкуство","Музика","Физическо възпитание"],
+4:["Български език","Математика","Човекът и обществото","Човекът и природата","Технологии и предприемачество","Изобразително изкуство","Музика","Физическо възпитание"],
+5:["Български език","Математика","История","География","Човекът и природата","Компютърно моделиране и информационни технологии","Технологии и предприемачество","Изобразително изкуство","Музика","Физическо възпитание"],
+6:["Български език","Математика","Човекът и природата","Технологии и предприемачество","История","География","Компютърно моделиране","Изобразително изкуство","Музика","Физическо възпитание"],
+7:["Български език","Математика","История","География","Биология","Физика","Химия","Компютърно моделиране","Технологии и предприемачество","Изобразително изкуство","Музика","Физическо възпитание"],
+8:["Български език","Математика","История","География","Биология","Физика","Химия","Информационни технологии","Изобразително изкуство","Музика","Физическо възпитание"],
+9:["Български език","Математика","История","География","Биология","Физика","Химия","Информационни технологии","Философия","Физическо възпитание"],
+10:["Български език","Математика","История","География","Биология","Физика","Химия","Информационни технологии","Философия","Физическо възпитание"],
+11:["Български език","Математика","История","География","Биология","Физика","Химия","Информационни технологии","Философия","Физическо възпитание"],
+12:["Български език","Математика","История","География","Биология","Физика","Химия","Информационни технологии","Философия","Физическо възпитание"]
 };
 
-const topics = document.getElementById("topics");
-const lesson = document.getElementById("lesson");
+const topicData = {
+"Български език":["Части на речта","Съществително име","Прилагателно име","Глагол","Изречение"],
+"Математика":["Естествени числа","Делимост","Обикновени дроби","Десетични дроби","Проценти","Геометрични фигури"],
+"Човекът и природата":["Тела и вещества","Химични елементи","Прости и сложни вещества","Сили","Енергия"],
+"Технологии и предприемачество":["Материали и изделия","Технологични процеси","Предприемачество","Работа по проект"],
+"История":["България през Средновековието","Създаване на Дунавска България","Първо българско царство","Византия","Покръстване на българите"],
+"География":["Географска карта","Природата на Европа","Климат","Население","Стопанство"],
+"Компютърно моделиране":["Информация и данни","Алгоритми","Програмиране","Компютърни модели"],
+"Изобразително изкуство":["Цветове","Композиция","Перспектива","Изобразителни техники"],
+"Музика":["Музикален ритъм","Музикални инструменти","Народна музика","Музикални жанрове"],
+"Физическо възпитание":["Спортни игри","Лека атлетика","Физическа активност","Здравословен начин на живот"],
+"История и цивилизации":["Исторически източници","Средновековие","Българска история"],
+"География и икономика":["Географска карта","Природни области","Население","Стопанство"],
+"Биология":["Клетка","Живи организми","Екосистеми"],
+"Физика":["Физични явления","Сили","Енергия"],
+"Химия":["Вещества","Химични реакции","Химични елементи"],
+"Информационни технологии":["Компютърни системи","Информация","Дигитални документи"],
+"Компютърно моделиране и информационни технологии":["Алгоритми","Компютърни модели","Програмиране"],
+"Човекът и обществото":["Роден край","България","История и общество"],
+"Околен свят":["Моето семейство","Моят дом","Природата около нас"]
+};
 
-function showSubjects() {
-  topics.innerHTML = "";
-  lesson.innerHTML = "Избери тема, за да започнеш.";
-
-  Object.keys(subjects).forEach(subject => {
-    const button = document.createElement("button");
-    button.textContent = subject;
-    button.style.cssText =
-      "display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#16834a;color:white;font-size:16px;cursor:pointer;";
-    button.addEventListener("click", () => showTopics(subject));
-    topics.appendChild(button);
-  });
+function el(id){
+ return document.getElementById(id);
 }
 
-function showTopics(subject) {
-  topics.innerHTML = "<h3>" + subject + "</h3>";
+function showAllSubjects(){
+ const grade=el("grade").value;
+ const list=subjectsByGrade[grade] || [];
+ el("subjects").innerHTML="";
+ el("topics").innerHTML="Първо избери предмет.";
+ el("lesson").innerHTML="Избери тема, за да започнеш да учиш.";
 
-  subjects[subject].forEach((topic, index) => {
-    const button = document.createElement("button");
-    button.textContent = topic;
-    button.style.cssText =
-      "display:block;width:100%;padding:12px;margin:7px 0;border:0;border-radius:9px;background:#dff5e7;color:#145c35;font-size:16px;cursor:pointer;";
-    button.addEventListener("click", () => showLesson(subject, topic));
-    topics.appendChild(button);
-  });
-
-  lesson.innerHTML = "Избери тема от списъка.";
+ list.forEach(subject=>{
+  const button=document.createElement("button");
+  button.className="subject";
+  button.textContent=subject;
+  button.addEventListener("click",()=>showTopics(subject));
+  el("subjects").appendChild(button);
+ });
 }
 
-function showLesson(subject, topic) {
-  lesson.innerHTML = `
-    <h2>${subject}</h2>
-    <h3>${topic}</h3>
-    <p>Това е учебната тема по ${subject}.</p>
-    <p>Тук ще добавим пълен урок с обяснения, примери и задачи.</p>
-    <p><strong>Продължавай да учиш!</strong></p>
-  `;
+function showTopics(subject){
+ el("topics").innerHTML="";
+ el("lesson").innerHTML="Избери тема от списъка.";
+
+ const heading=document.createElement("h3");
+ heading.textContent=subject;
+ el("topics").appendChild(heading);
+
+ const topics=topicData[subject] || ["Въведение","Основни понятия","Упражнения"];
+
+ topics.forEach(topic=>{
+  const button=document.createElement("button");
+  button.className="topic";
+  button.textContent=topic;
+  button.addEventListener("click",()=>showLesson(subject,topic));
+  el("topics").appendChild(button);
+ });
 }
 
-showSubjects();
+function showLesson(subject,topic){
+ el("lesson").innerHTML="";
+ const title=document.createElement("h3");
+ title.textContent=topic;
+ const subtitle=document.createElement("p");
+ subtitle.textContent=subject+" — "+el("grade").value+". клас";
+ const explanation=document.createElement("p");
+ explanation.textContent="В този урок ще научиш основните знания по темата „"+topic+"“.";
+ const note=document.createElement("p");
+ note.className="small";
+ note.textContent="Това е начална версия на урока. Пълните обяснения, примери и задачи ще добавяме постепенно.";
+ el("lesson").append(title,subtitle,explanation,note);
+}
+
+function goHome(){
+ el("topics").innerHTML="Първо избери предмет.";
+ el("lesson").innerHTML="Добре дошъл в Учи Умно! Избери клас и предмет.";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showAbout(){
+ el("lesson").innerHTML="<h3>За Учи Умно</h3><p>Учи Умно е образователен проект за ученици от 1. до 12. клас. Целта му е да предлага безплатни уроци, упражнения и тестове.</p>";
+ document.querySelector(".panel:last-of-type").scrollIntoView({behavior:"smooth"});
+}
+
+showAllSubjects();
 </script>
 </body>
 </html>
