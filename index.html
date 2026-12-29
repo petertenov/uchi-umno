@@ -119,168 +119,62 @@ nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
 <footer>© 2026 Учи Умно — Безплатно образование за всички.</footer>
 
 <script>
-const subjects={
-1:["Български език","Математика","Родинознание","Музика","Изобразително изкуство","Технологии и предприемачество"],
-2:["Български език","Математика","Родинознание","Музика","Изобразително изкуство","Технологии и предприемачество"],
-3:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика","Изобразително изкуство"],
-4:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика","Изобразително изкуство"],
-5:["Български език и литература","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране"],
-6:["Български език и литература","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране"],
-7:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
-8:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
-9:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
-10:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
-11:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"],
-12:["Български език и литература","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Информационни технологии"]
+const subjects = {
+  "Български език": ["Звукове и букви", "Части на речта", "Изречение"],
+  "Математика": ["Естествени числа", "Дроби", "Геометрични фигури"],
+  "Човекът и природата": ["Вещества", "Тела", "Сили"],
+  "Технологии и предприемачество": ["Материали", "Технологии", "Проекти"],
+  "История": ["Средновековна България", "Византия", "Българско общество"],
+  "География": ["Европа", "Природни области", "Население"],
+  "Компютърно моделиране": ["Алгоритми", "Програмиране", "Дигитална информация"],
+  "Изобразително изкуство": ["Цветове", "Композиция", "Перспектива"],
+  "Музика": ["Музикални инструменти", "Ритъм", "Народна музика"],
+  "Физическо възпитание": ["Спортни игри", "Двигателни умения", "Здраве"]
 };
 
-const topics={
-"Математика":["Числа и действия","Дроби","Проценти","Степени","Уравнения","Геометрия"],
-"Български език":["Звукове и букви","Части на речта","Изречение","Правопис","Пунктуация"],
-"Български език и литература":["Граматика","Правопис","Литература","Текст и общуване"],
-"История и цивилизации":["Исторически източници","Древни цивилизации","Средновековие","Българска история"],
-"География и икономика":["Географска карта","Природа","Климат","Население","Държави"],
-"Човекът и природата":["Вещества","Сили","Движение","Живи организми","Земя и космос"],
-"Биология":["Клетка","Растения","Животни","Човешко тяло"],
-"Физика":["Физични величини","Сили","Движение","Енергия"],
-"Химия":["Химични елементи","Вещества","Смеси","Химични реакции"]
-};
+const topics = document.getElementById("topics");
+const lesson = document.getElementById("lesson");
 
-for(let i=1;i<=12;i++){
-document.getElementById("grade").add(new Option(i+". клас",i));
-document.getElementById("testGrade").add(new Option(i+". клас",i));
-}
+function showSubjects() {
+  topics.innerHTML = "";
+  lesson.innerHTML = "Избери тема, за да започнеш.";
 
-function show(id){
-["study","tests","maps","languages","profile"].forEach(x=>document.getElementById(x).classList.add("hidden"));
-document.getElementById(id).classList.remove("hidden");
+  Object.keys(subjects).forEach(subject => {
+    const button = document.createElement("button");
+    button.textContent = subject;
+    button.style.cssText =
+      "display:block;width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#16834a;color:white;font-size:16px;cursor:pointer;";
+    button.addEventListener("click", () => showTopics(subject));
+    topics.appendChild(button);
+  });
 }
 
-function loadSubjects(){
-let g=document.getElementById("grade").value;
-let box=document.getElementById("subjects");
-box.innerHTML="";
-document.getElementById("topics").innerHTML="Избери предмет.";
-document.getElementById("lesson").innerHTML="Избери тема.";
-if(!g)return;
-subjects[g].forEach(s=>{
-let b=document.createElement("button");
-b.className="tile";
-b.textContent=s;
-b.onclick=()=>loadTopics(s);
-box.appendChild(b);
-});
+function showTopics(subject) {
+  topics.innerHTML = "<h3>" + subject + "</h3>";
+
+  subjects[subject].forEach((topic, index) => {
+    const button = document.createElement("button");
+    button.textContent = topic;
+    button.style.cssText =
+      "display:block;width:100%;padding:12px;margin:7px 0;border:0;border-radius:9px;background:#dff5e7;color:#145c35;font-size:16px;cursor:pointer;";
+    button.addEventListener("click", () => showLesson(subject, topic));
+    topics.appendChild(button);
+  });
+
+  lesson.innerHTML = "Избери тема от списъка.";
 }
 
-let currentSubject="";
-function loadTopics(s){
-currentSubject=s;
-let box=document.getElementById("topics");
-box.innerHTML="";
-(topics[s]||["Въведение","Основни знания","Упражнения"]).forEach(t=>{
-let b=document.createElement("button");
-b.className="tile";
-b.textContent=t;
-b.onclick=()=>loadLesson(s,t);
-box.appendChild(b);
-});
+function showLesson(subject, topic) {
+  lesson.innerHTML = `
+    <h2>${subject}</h2>
+    <h3>${topic}</h3>
+    <p>Това е учебната тема по ${subject}.</p>
+    <p>Тук ще добавим пълен урок с обяснения, примери и задачи.</p>
+    <p><strong>Продължавай да учиш!</strong></p>
+  `;
 }
 
-function loadLesson(s,t){
-let g=document.getElementById("grade").value;
-let content={
-"Числа и действия":"Числата използваме, за да броим, измерваме и пресмятаме. Основните действия са събиране, изваждане, умножение и деление.",
-"Проценти":"Процент означава една стотна част от цялото. За да намерим 20% от 100, пресмятаме 100 × 20 : 100 = 20.",
-"Дроби":"Дробта показва част от едно цяло. Числителят е отгоре, а знаменателят — отдолу.",
-"Исторически източници":"Историческите източници ни помагат да научим за миналото. Те могат да бъдат писмени, веществени и устни.",
-"Географска карта":"Географската карта представя земната повърхност върху равнина. Легендата обяснява условните знаци."
-};
-let text=content[t]||"В този урок ще научиш основните понятия по темата. Ще добавим подробни обяснения, примери, илюстрации и задачи.";
-document.getElementById("lesson").innerHTML="<span>Урок · "+g+". клас</span><h3>"+s+" — "+t+"</h3><p>"+text+"</p><div class='example'><b>Важно:</b> Прочети внимателно обяснението и опитай да го разкажеш със свои думи.</div><button onclick='addPoint()'>Отбележи урока като прочетен ⭐</button>";
-}
-
-let quiz=[
-["Колко е 7 + 5?",["10","12","13","14"],1],
-["Колко е 9 × 4?",["32","36","40","44"],1],
-["Колко е 50% от 80?",["20","30","40","50"],2],
-["Коя дроб е равна на 1/2?",["2/3","2/4","3/4","1/3"],1],
-["Колко е 3²?",["6","8","9","12"],2],
-["Колко е 100 : 4?",["20","25","30","40"],1],
-["Колко страни има шестоъгълник?",["5","6","7","8"],1],
-["Колко е 10% от 200?",["10","20","30","40"],1],
-["Кое е просто число?",["9","15","17","21"],2],
-["Колко градуса е правият ъгъл?",["45°","90°","180°","360°"],1]
-];
-
-function startTest(){
-let html="<form id='quizForm'>";
-quiz.forEach((q,i)=>{
-html+="<div class='question'><b>"+(i+1)+". "+q[0]+"</b>";
-q[1].forEach((a,j)=>html+="<label class='option'><input type='radio' name='q"+i+"' value='"+j+"'> "+a+"</label>");
-html+="</div>";
-});
-html+="<button type='submit'>Провери отговорите</button></form><div id='result'></div>";
-document.getElementById("testArea").innerHTML=html;
-document.getElementById("quizForm").onsubmit=function(e){
-e.preventDefault();
-let score=0;
-quiz.forEach((q,i)=>{
-let a=document.querySelector("input[name=q"+i+"]:checked");
-if(a&&Number(a.value)===q[2])score++;
-});
-document.getElementById("result").innerHTML="<h3>Резултат: "+score+" от "+quiz.length+"</h3>";
-addPoint(score);
-};
-}
-
-function makeMap(){
-let s=document.getElementById("mapSubject").value;
-let list=topics[s]||["Основни понятия","Важни факти","Примери","Упражнения"];
-document.getElementById("mapArea").innerHTML="<div class='map'><div class='maproot'>"+s+"</div><div class='mapbranches'>"+list.map(x=>"<div>"+x+"</div>").join("")+"</div></div>";
-}
-Object.keys(topics).forEach(s=>{
-document.getElementById("mapSubject").add(new Option(s,s));
-document.getElementById("testSubject").add(new Option(s,s));
-});
-
-const languageWords={
-"Английски":["Hello — Здравей","Good morning — Добро утро","Thank you — Благодаря","Please — Моля","Goodbye — Довиждане"],
-"Немски":["Hallo — Здравей","Guten Morgen — Добро утро","Danke — Благодаря","Bitte — Моля","Auf Wiedersehen — Довиждане"],
-"Френски":["Bonjour — Здравей","Merci — Благодаря","S'il vous plaît — Моля","Au revoir — Довиждане","Bonsoir — Добър вечер"]
-};
-function languageLesson(){
-let l=document.getElementById("language").value;
-let level=document.getElementById("level").value;
-document.getElementById("languageArea").innerHTML="<h3>"+l+" · "+level+"</h3><ul>"+languageWords[l].map(x=>"<li>"+x+"</li>").join("")+"</ul>";
-}
-
-let points=Number(localStorage.getItem("points")||0);
-let streak=Number(localStorage.getItem("streak")||0);
-let last=localStorage.getItem("lastStudy")||"";
-function addPoint(n=1){
-points+=n;
-localStorage.setItem("points",points);
-document.getElementById("points").textContent=points;
-}
-function saveName(){
-localStorage.setItem("studentName",document.getElementById("studentName").value);
-alert("Името е запазено!");
-}
-function updateStreak(){
-let today=new Date().toDateString();
-if(last!==today){
-let yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
-if(last===yesterday.toDateString())streak++;
-else streak=1;
-last=today;
-localStorage.setItem("lastStudy",last);
-localStorage.setItem("streak",streak);
-}
-document.getElementById("streak").textContent=streak;
-document.getElementById("points").textContent=points;
-if(streak>=365)document.getElementById("reward").innerHTML="👑💚 Корона със зелени рубини! 365 дни постоянство!";
-}
-updateStreak();
+showSubjects();
 </script>
 </body>
 </html>
