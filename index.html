@@ -625,5 +625,95 @@ function recordDailyVisit(){
 recordDailyVisit();
 init();
 </script>
+ !-- AI ПОМОЩНИК – УЧИ УМНО -->
+<style>
+#ai-button {
+  position:fixed; right:22px; bottom:22px;
+  background:#087f5b; color:white; border:0;
+  border-radius:50px; padding:16px 22px;
+  font-size:16px; font-weight:bold; cursor:pointer;
+  box-shadow:0 5px 20px #0003; z-index:9999;
+}
+#ai-panel {
+  display:none; position:fixed; right:20px; bottom:85px;
+  width:min(360px, calc(100vw - 40px));
+  height:460px; max-height:70vh; background:white;
+  border-radius:18px; box-shadow:0 5px 30px #0003;
+  z-index:9999; overflow:hidden; color:#18352b;
+  font-family:Arial,sans-serif;
+}
+#ai-header {
+  background:#087f5b; color:white; padding:16px;
+  font-weight:bold; display:flex; justify-content:space-between;
+}
+#ai-messages {height:320px; overflow-y:auto; padding:12px;}
+.ai-message {padding:10px 12px; margin:8px 0;
+  border-radius:12px; background:#edf7f1; line-height:1.4;}
+.ai-user {background:#d9f3e5; text-align:right;}
+#ai-form {display:flex; gap:6px; padding:10px; border-top:1px solid #ddd;}
+#ai-input {min-width:0; flex:1; padding:10px;
+  border:1px solid #ccc; border-radius:10px;}
+#ai-form button {background:#087f5b;color:white;
+  border:0;border-radius:10px;padding:10px;cursor:pointer;}
+</style>
+
+<button id="ai-button" onclick="toggleAI()">🤖 AI помощник</button>
+
+<div id="ai-panel">
+  <div id="ai-header">
+    <span>🤖 Учи Умно AI</span>
+    <button onclick="toggleAI()" style="background:none;color:white;border:0;font-size:20px;">✕</button>
+  </div>
+  <div id="ai-messages">
+    <div class="ai-message">
+      Здравей! Аз съм AI помощникът на „Учи Умно“. Мога да помагам с уроци, задачи и учебни планове. Какво искаш да научиш?
+    </div>
+  </div>
+  <form id="ai-form">
+    <input id="ai-input" placeholder="Напиши въпрос..." autocomplete="off" required>
+    <button type="submit">Изпрати</button>
+  </form>
+</div>
+
+<script>
+function toggleAI() {
+  const panel = document.getElementById("ai-panel");
+  panel.style.display = panel.style.display === "block" ? "none" : "block";
+}
+
+document.getElementById("ai-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const input = document.getElementById("ai-input");
+  const messages = document.getElementById("ai-messages");
+  const question = input.value.trim();
+  if (!question) return;
+
+  messages.innerHTML += '<div class="ai-message ai-user"></div>';
+  messages.lastElementChild.textContent = question;
+  input.value = "";
+
+  const waiting = document.createElement("div");
+  waiting.className = "ai-message";
+  waiting.textContent = "Подготвям отговор...";
+  messages.appendChild(waiting);
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const response = await fetch("/api/ai", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question})
+    });
+
+    if (!response.ok) throw new Error("AI сървърът не е настроен.");
+    const data = await response.json();
+    waiting.textContent = data.answer || "Няма получен отговор.";
+  } catch (error) {
+    waiting.textContent = "AI връзката още не е настроена. Следва да свържем защитения сървър.";
+  }
+  messages.scrollTop = messages.scrollHeight;
+});
+</script>
 </body>
 </html>
