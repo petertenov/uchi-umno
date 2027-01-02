@@ -6,313 +6,614 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Учи Умно</title>
 <style>
+:root{
+ --bg:#071b1a;--panel:#102b29;--panel2:#173936;
+ --green:#21d6a0;--text:#effff9;--muted:#a3c2b9;
+ --red:#ff6b78;--line:#28514a;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#091c24;color:#edf9f4}
-header{background:#102e36;padding:20px;text-align:center;border-bottom:1px solid #28534e}
-header h1{margin:0;color:#66e2aa}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:14px;background:#10262e;position:sticky;top:0;z-index:5}
-button{border:0;border-radius:9px;padding:11px 15px;background:#36bd86;color:#06251c;font-weight:bold;cursor:pointer}
-nav button{background:#21444a;color:white}
-nav button:hover,button:hover{filter:brightness(1.15)}
-main{max-width:1100px;margin:25px auto;padding:15px}
-section.page{display:none}
-section.page.active{display:block}
-.card{background:#15343b;padding:20px;border-radius:15px;margin:14px 0;border:1px solid #28534e}
-h2,h3{color:#75e5b4}
-input,select{padding:11px;border-radius:8px;border:1px solid #47736b;background:#0d252c;color:white;margin:5px;max-width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.subject,.topic{background:#20464c;padding:15px;border-radius:12px;cursor:pointer}
-.subject:hover,.topic:hover{background:#2b5a5d}
-.small{color:#b4d0c9;font-size:13px}
-#lessonContent{line-height:1.7}
-.question{padding:15px;background:#20464c;border-radius:10px;margin:12px 0}
-.option{display:block;margin:9px 0}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;border-bottom:1px solid #42615e;text-align:left}
-.lb-entry{display:flex;justify-content:space-between;gap:10px;padding:13px;background:#20464c;border-radius:9px;margin:7px 0}
-footer{text-align:center;color:#8daea5;padding:30px}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;line-height:1.55;
+}
+header{
+ padding:22px 6%;background:#0b2422;
+ border-bottom:1px solid var(--line);
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;
+}
+.logo{font-size:25px;font-weight:900;color:var(--green)}
+.logo span{color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{
+ font:inherit;border:0;border-radius:10px;padding:11px;
+}
+button{cursor:pointer;background:var(--green);color:#06251c;font-weight:bold}
+button:hover{filter:brightness(1.1)}
+nav button{background:#173936;color:white;font-size:13px}
+nav button.active{background:var(--green);color:#06251c}
+main{max-width:1150px;margin:30px auto;padding:0 18px}
+section{display:none}
+section.active{display:block}
+h1{font-size:32px;margin:8px 0}
+h2{color:var(--green)}
+p{color:var(--muted)}
+.hero{
+ background:linear-gradient(130deg,#123d35,#0d2928);
+ padding:35px;border-radius:20px;margin-bottom:22px;
+ border:1px solid var(--line);
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:20px;margin:10px 0;
+}
+.card h3{margin-top:0}
+input,textarea,select{
+ background:#071e1c;color:white;border:1px solid var(--line);
+ width:100%;margin:7px 0;
+}
+textarea{min-height:130px;resize:vertical}
+.small{font-size:13px;color:var(--muted)}
+.green{color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.secondary{background:#244a43;color:white}
+.danger{background:#642d37;color:white}
+.note-date{font-size:12px;color:#8fb6aa;margin-top:12px}
+.subject-button{
+ width:100%;text-align:left;background:#173936;color:white;
+ margin:5px 0;
+}
+.lesson{white-space:pre-line}
+.map-node{
+ border:1px solid var(--green);border-radius:12px;
+ padding:12px;text-align:center;background:#153b34;
+}
+.map-branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:15px}
+footer{text-align:center;color:var(--muted);padding:30px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:600px){
+ header{padding:18px}
+ .hero{padding:22px}
+ h1{font-size:26px}
+ nav button{font-size:12px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>📚 Учи Умно</h1>
-<p>Учи, развивай се и постигай повече!</p>
+ <div class="logo">Учи <span>Умно</span> 📚</div>
+ <nav id="navigation">
+  <button class="active" onclick="show('home',this)">Начало</button>
+  <button onclick="show('lessons',this)">Уроци</button>
+  <button onclick="show('tests',this)">Тестове</button>
+  <button onclick="show('maps',this)">Мисловни карти</button>
+  <button onclick="show('languages',this)">Езици</button>
+  <button onclick="show('books',this)">Учебници</button>
+  <button onclick="show('notes',this)">Моите записки</button>
+  <button onclick="show('schedule',this)">Програма</button>
+  <button onclick="show('profile',this)">Профил</button>
+  <button onclick="show('leaderboard',this)">Класация</button>
+ </nav>
 </header>
 
-<nav>
-<button onclick="showPage('home')">Начало</button>
-<button onclick="showPage('lessons')">Уроци</button>
-<button onclick="showPage('tests')">Тестове</button>
-<button onclick="showPage('maps')">Мисловни карти</button>
-<button onclick="showPage('languages')">Езици</button>
-<button onclick="showPage('books')">Учебници</button>
-<button onclick="showPage('schedule')">Седмична програма</button>
-<button onclick="showPage('leaderboard')">🏆 Класация</button>
-<button onclick="showPage('profile')">Профил</button>
-</nav>
-
 <main>
-<section id="home" class="page active">
-<div class="card">
-<h2>Добре дошъл в Учи Умно!</h2>
-<p>Твоята безплатна образователна платформа за ученици от 1. до 12. клас.</p>
-<button onclick="showPage('lessons')">Започни да учиш</button>
-</div>
-<div class="grid">
-<div class="card"><h3>📖 Уроци</h3><p>Обяснения и примери.</p></div>
-<div class="card"><h3>📝 Тестове</h3><p>Провери знанията си.</p></div>
-<div class="card"><h3>🧠 Мисловни карти</h3><p>Подреждай знанията си.</p></div>
-<div class="card"><h3>🏆 Класация</h3><p>Събирай точки и се развивай.</p></div>
-</div>
+
+<section id="home" class="active">
+ <div class="hero">
+  <h1>Добре дошъл в Учи Умно!</h1>
+  <p>Твоето място за учене, упражнения и нови знания.</p>
+  <button onclick="show('lessons')">Започни да учиш</button>
+ </div>
+ <div class="grid">
+  <div class="card"><h2>📖 Уроци</h2><p>Учи с обяснения и примери.</p><button onclick="show('lessons')">Отвори</button></div>
+  <div class="card"><h2>📝 Тестове</h2><p>Провери знанията си.</p><button onclick="show('tests')">Отвори</button></div>
+  <div class="card"><h2>🧠 Мисловни карти</h2><p>Подреждай знанията си.</p><button onclick="show('maps')">Отвори</button></div>
+  <div class="card"><h2>✍️ Моите записки</h2><p>Записвай важните неща, които трябва да запомниш.</p><button onclick="show('notes')">Отвори</button></div>
+ </div>
 </section>
 
-<section id="lessons" class="page">
-<div class="card">
-<h2>📖 Уроци</h2>
-<label>Избери клас:</label>
-<select id="grade" onchange="renderSubjects()"></select>
-<div id="subjects" class="grid"></div>
-<div id="topics"></div>
-<div id="lessonContent"></div>
-</div>
+<section id="lessons">
+ <h1>📖 Уроци</h1>
+ <p>Избери клас, предмет и тема.</p>
+ <label>Твоят клас</label>
+ <select id="grade" onchange="loadSubjects()"></select>
+ <label>Предмет</label>
+ <select id="subject" onchange="loadTopics()"></select>
+ <label>Тема</label>
+ <select id="topic" onchange="loadLesson()"></select>
+ <div id="lessonContent" class="card">Избери тема, за да започнеш.</div>
 </section>
 
-<section id="tests" class="page">
-<div class="card">
-<h2>📝 Тестове</h2>
-<p>Избери тема за проверка на знанията.</p>
-<div id="testTopics" class="grid"></div>
-<div id="quiz"></div>
-</div>
+<section id="tests">
+ <h1>📝 Тестове</h1>
+ <p>Всеки подготвен тест съдържа 20 въпроса и се оценява автоматично.</p>
+ <div class="card">
+  <label>Избери тест</label>
+  <select id="testSelect">
+   <option value="fractions">Математика – Обикновени дроби</option>
+  </select>
+  <button onclick="startTest()">Започни тест</button>
+ </div>
+ <div id="testArea"></div>
 </section>
 
-<section id="maps" class="page">
-<div class="card">
-<h2>🧠 Мисловни карти</h2>
-<div id="mapTopics" class="grid"></div>
-<div id="mapResult"></div>
-</div>
+<section id="maps">
+ <h1>🧠 Мисловни карти</h1>
+ <p>Основна идея и свързани понятия.</p>
+ <select id="mapSelect" onchange="makeMap()">
+  <option value="fractions">Обикновени дроби</option>
+  <option value="bulgaria">Дунавска България</option>
+  <option value="earth">Географска карта</option>
+ </select>
+ <div id="mapContent" class="card"></div>
 </section>
 
-<section id="languages" class="page">
-<div class="card">
-<h2>🌍 Чужди езици</h2>
-<label>Език:</label>
-<select id="language" onchange="renderWords()">
-<option value="en">Английски</option>
-<option value="de">Немски</option>
-<option value="fr">Френски</option>
-</select>
-<label>Ниво:</label>
-<select id="level" onchange="renderWords()">
-<option>A1</option><option>A2</option><option>B1</option><option>B2</option>
-</select>
-<div id="words"></div>
-</div>
+<section id="languages">
+ <h1>🌍 Чужди езици</h1>
+ <p>Учи английски, немски и френски от A1 до B2.</p>
+ <select id="language">
+  <option value="en">Английски</option>
+  <option value="de">Немски</option>
+  <option value="fr">Френски</option>
+ </select>
+ <select id="level">
+  <option>A1</option><option>A2</option><option>B1</option><option>B2</option>
+ </select>
+ <button onclick="languageLesson()">Покажи думи</button>
+ <div id="languageContent" class="card"></div>
 </section>
 
-<section id="books" class="page">
-<div class="card">
-<h2>📚 Учебници</h2>
-<p>Избери клас и предмет, за да откриеш учебни материали.</p>
-<p class="small">Тук ще добавяме разрешени за използване учебници и отворени образователни ресурси. Не се публикуват защитени учебници без разрешение.</p>
-<label>Клас:</label><select id="bookGrade"></select>
-<label>Предмет:</label><input id="bookSubject" placeholder="Например: Математика">
-<button onclick="findBooks()">Потърси материали</button>
-<div id="bookResults"></div>
-</div>
+<section id="books">
+ <h1>📚 Учебници</h1>
+ <p>Избери клас и предмет, за да намериш подходящи учебни материали.</p>
+ <select id="bookGrade"></select>
+ <select id="bookSubject"></select>
+ <button onclick="findBooks()">Покажи материали</button>
+ <div id="bookContent" class="card">
+  Тук ще се показват учебници и разрешени учебни ресурси.
+ </div>
+ <p class="small">Използвай законно публикувани учебници и материали. Не качвай защитено съдържание без разрешение.</p>
 </section>
 
-<section id="schedule" class="page">
-<div class="card">
-<h2>📅 Седмична програма</h2>
-<label>Ден:</label>
-<select id="day">
-<option>Понеделник</option><option>Вторник</option>
-<option>Сряда</option><option>Четвъртък</option><option>Петък</option>
-</select>
-<label>Час:</label><input type="time" id="time">
-<label>Предмет:</label><input id="scheduleSubject" placeholder="Например: Математика">
-<button onclick="addSchedule()">Добави</button>
-<div id="scheduleList"></div>
-</div>
+<section id="notes">
+ <h1>✍️ Моите записки</h1>
+ <p>Записвай важните неща, които искаш да запомниш.</p>
+
+ <div class="card">
+  <h2 id="noteFormTitle">Създай нова записка</h2>
+  <input id="noteTitle" placeholder="Заглавие на записката">
+  <select id="noteCategory">
+   <option>Общи записки</option>
+   <option>Математика</option>
+   <option>Български език</option>
+   <option>История</option>
+   <option>География</option>
+   <option>Човекът и природата</option>
+   <option>Чужди езици</option>
+   <option>Друг предмет</option>
+  </select>
+  <textarea id="noteText" placeholder="Напиши тук това, което искаш да запомниш..."></textarea>
+  <div class="actions">
+   <button onclick="saveNote()">💾 Запази записката</button>
+   <button class="secondary" onclick="cancelEdit()" id="cancelEdit" style="display:none">Отказ</button>
+  </div>
+  <p class="small">Датата и часът се добавят автоматично при създаване.</p>
+ </div>
+
+ <h2>Твоите записки</h2>
+ <div id="notesList"></div>
+ <button class="danger" onclick="deleteAllNotes()">Изтрий всички записки</button>
 </section>
 
-<section id="leaderboard" class="page">
-<div class="card">
-<h2>🏆 Класация на Учи Умно</h2>
-<p>Избери града, училището и класа си.</p>
-<div id="lbRegistration">
-<input id="lbNickname" maxlength="20" placeholder="Прякор">
-<input id="lbCity" maxlength="50" placeholder="Град">
-<input id="lbSchool" maxlength="100" placeholder="Училище">
-<select id="lbGrade"><option value="">Избери клас</option></select>
-<button onclick="saveLBProfile()">Запази профила</button>
-</div>
-<div id="lbDashboard" hidden>
-<h3 id="lbWelcome"></h3>
-<p id="lbDetails"></p>
-<button onclick="showLeaderboard('national')">🇧🇬 България</button>
-<button onclick="showLeaderboard('school')">🏫 Училище</button>
-<button onclick="showLeaderboard('class')">📚 Клас</button>
-<div id="lbResults"></div>
-<p class="small">Демонстрационна класация: данните са само в този браузър. За обща национална класация е необходима обща база данни.</p>
-<button onclick="editLBProfile()">Промени профила</button>
-</div>
-</div>
+<section id="schedule">
+ <h1>📅 Седмична програма</h1>
+ <p>Добавяй предмети и часове за всеки учебен ден.</p>
+ <div class="card">
+  <select id="day">
+   <option>Понеделник</option><option>Вторник</option>
+   <option>Сряда</option><option>Четвъртък</option><option>Петък</option>
+  </select>
+  <input id="scheduleSubject" placeholder="Предмет">
+  <input id="scheduleTime" type="time">
+  <button onclick="addSchedule()">Добави</button>
+ </div>
+ <div id="scheduleList"></div>
 </section>
 
-<section id="profile" class="page">
-<div class="card">
-<h2>👤 Моят профил</h2>
-<label>Име или прякор:</label>
-<input id="profileName" placeholder="Напиши прякор">
-<button onclick="saveName()">Запази</button>
-<h3 id="profileGreeting"></h3>
-<p>⭐ Точки: <strong id="points">0</strong></p>
-<p>🔥 Поредица от дни: <strong id="streak">0</strong></p>
-<p id="reward"></p>
-</div>
+<section id="profile">
+ <h1>👤 Моят профил</h1>
+ <div class="card">
+  <label>Име</label>
+  <input id="profileName" placeholder="Напиши името си">
+  <button onclick="saveName()">Запази</button>
+  <hr>
+  <h2>🏆 Твоят напредък</h2>
+  <p>Точки: <strong id="points">0</strong></p>
+  <p>Последователни дни: <strong id="streak">0</strong></p>
+  <p id="crown">🌱 Продължавай да учиш!</p>
+ </div>
 </section>
+
+<section id="leaderboard">
+ <h1>🏆 Класация</h1>
+ <p>Демонстрационна класация, записана в този браузър.</p>
+ <div class="card">
+  <input id="lbNickname" placeholder="Потребителско име">
+  <input id="lbCity" placeholder="Град">
+  <input id="lbSchool" placeholder="Училище">
+  <select id="lbGrade"></select>
+  <button onclick="saveLeaderboard()">Запази профила</button>
+ </div>
+ <div id="leaderboardContent"></div>
+ <p class="small">За обща класация между различни ученици и устройства ще е необходима споделена база данни.</p>
+</section>
+
 </main>
-<footer>Учи Умно • Безплатно образование за всички</footer>
+
+<footer>© 2027 Учи Умно · Учи с желание, успявай с постоянство!</footer>
 
 <script>
 const subjectsByGrade={
 1:["Български език","Математика","Родинознание","Музика","Изобразително изкуство"],
-2:["Български език","Математика","Околен свят","Музика","Изобразително изкуство"],
+2:["Български език","Математика","Родинознание","Музика","Изобразително изкуство"],
 3:["Български език","Математика","Човекът и обществото","Човекът и природата","Музика"],
 4:["Български език","Математика","Човекът и обществото","Човекът и природата","Компютърно моделиране"],
-5:["Български език","Математика","История и цивилизации","География и икономика","Човекът и природата","Английски език"],
-6:["Български език","Математика","История и цивилизации","География и икономика","Човекът и природата","Английски език"],
-7:["Български език","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Английски език"],
-8:["Български език","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия","Английски език"],
-9:["Български език","Математика","История","География","Биология","Физика","Химия","Английски език"],
-10:["Български език","Математика","История","География","Биология","Физика","Химия","Английски език"],
-11:["Български език","Математика","История","География","Биология","Физика","Химия","Английски език"],
-12:["Български език","Математика","История","География","Биология","Физика","Химия","Английски език"]
+5:["Български език","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране"],
+6:["Български език","Математика","История и цивилизации","География и икономика","Човекът и природата","Компютърно моделиране"],
+7:["Български език","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия"],
+8:["Български език","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия"],
+9:["Български език","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия"],
+10:["Български език","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия"],
+11:["Български език","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия"],
+12:["Български език","Математика","История и цивилизации","География и икономика","Биология","Физика","Химия"]
 };
+
 const topics={
 "Математика":["Естествени числа","Обикновени дроби","Проценти","Степени"],
 "Български език":["Правопис","Части на речта","Изречение"],
 "История и цивилизации":["Създаване на Дунавска България","Средновековна България"],
 "География и икономика":["Географска карта","Континенти и океани"],
-"Английски език":["Основни думи","Граматика"],
-"Човекът и природата":["Вещества","Сили и движение"]
+"Човекът и природата":["Вещества","Сили и движение"],
+"Биология":["Клетка","Живи организми"],
+"Физика":["Движение","Сили"],
+"Химия":["Химични елементи","Прости и сложни вещества"]
 };
+
 const lessons={
-"Обикновени дроби":"Обикновената дроб представя част от едно цяло. Тя има числител и знаменател. Например 3/4 означава три от четири равни части.",
-"Проценти":"Процент означава една стотна. 25% = 25/100 = 0,25.",
-"Естествени числа":"Естествените числа са 1, 2, 3, 4 и така нататък. Използваме ги за броене.",
-"Степени":"Степента показва колко пъти умножаваме едно число само по себе си.",
-"Създаване на Дунавска България":"Дунавска България се утвърждава след победата на хан Аспарух над Византия и договора от 681 година.",
-"Географска карта":"Географската карта е умалено изображение на земната повърхност върху равнина."
+"Обикновени дроби":`Обикновени дроби
+
+Обикновената дроб показва колко равни части от едно цяло разглеждаме.
+
+Дробта има числител и знаменател.
+Числителят е над чертата.
+Знаменателят е под чертата.
+
+Пример:
+3/4 означава три от общо четири равни части.
+
+Събиране:
+Когато знаменателите са еднакви, събираме числителите.
+
+Пример:
+1/5 + 2/5 = 3/5
+
+Запомни:
+Знаменателят показва на колко равни части е разделено цялото.`,
+"Проценти":`Проценти
+
+Процент означава една стотна част.
+
+1% = 1/100
+25% = 25/100 = 1/4
+50% = 1/2
+100% = цялото
+
+Пример:
+20% от 50 = 50 × 20 / 100 = 10.`,
+"Естествени числа":`Естествени числа
+
+Естествените числа се използват за броене.
+Примери: 1, 2, 3, 4, 5...
+
+Основни действия:
+Събиране, изваждане, умножение и деление.
+
+При пресмятане спазваме реда на действията.`,
+"Степени":`Степени
+
+Степента е кратък запис на умножение на еднакви множители.
+
+Пример:
+2³ = 2 × 2 × 2 = 8
+
+2 е основа, а 3 е показател.`,
+"Създаване на Дунавска България":`Създаване на Дунавска България
+
+През 681 г. Византия признава съществуването на българската държава на Балканите.
+
+Начело на прабългарите стои хан Аспарух.
+Държавата се утвърждава южно от река Дунав.
+
+Запомни:
+681 г. е важна дата в българската история.`,
+"Географска карта":`Географска карта
+
+Географската карта е умалено изображение на земната повърхност.
+
+Основни елементи:
+- Заглавие
+- Мащаб
+- Легенда
+- Географска мрежа
+
+Легендата обяснява използваните знаци и цветове.`
 };
-const quizBank={
-"Обикновени дроби":[
-["Какво показва знаменателят?",["Броя на взетите части","На колко равни части е разделено цялото","Сбора"],1],
-["Коя дроб е равна на 1/2?",["2/4","1/3","3/4"],0],
-["Колко е 1/4 + 1/4?",["1/2","1/4","2/8"],0],
-["Коя дроб е по-голяма?",["1/2","1/4","1/8"],0],
-["Колко е 3/5 + 1/5?",["4/5","3/10","2/5"],0],
-["Коя дроб е правилна?",["5/3","2/7","8/4"],1],
-["Колко е 2/6 + 3/6?",["5/6","5/12","1/6"],0],
-["Какво е числителят?",["Долната част","Горната част","Черта"],1],
-["Коя дроб е равна на 1?",["3/4","5/5","2/3"],1],
-["Колко е 1/2 от 10?",["2","5","10"],1],
-["Коя дроб е най-малка?",["1/2","1/3","1/6"],2],
-["Колко е 4/7 - 2/7?",["2/7","2/14","6/7"],0],
-["Как се нарича чертата между числителя и знаменателя?",["Дробна черта","Равенство","Умножение"],0],
-["Колко е 2/3 от 12?",["4","8","6"],1],
-["Коя дроб е несъкратима?",["2/4","3/6","3/5"],2],
-["Колко е 1/3 + 1/3?",["2/3","1/6","1/3"],0],
-["Кое е равно на 3/4?",["6/8","3/8","4/3"],0],
-["Колко е 5/8 - 2/8?",["3/8","7/8","3/16"],0],
-["Колко четвъртини има в едно цяло?",["2","3","4"],2],
-["Коя дроб е най-голяма?",["1/5","3/5","2/5"],1]
-]};
-let currentQuiz=[],quizTopic="";
-function showPage(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");}
-function init(){
-for(let i=1;i<=12;i++){grade.innerHTML+=`<option value="${i}">${i}. клас</option>`;bookGrade.innerHTML+=`<option>${i}. клас</option>`;lbGrade.innerHTML+=`<option value="${i}">${i}. клас</option>`;}
-renderSubjects();renderTestTopics();renderMaps();renderSchedule();renderWords();loadProfile();loadLBProfile();
+
+function show(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ if(id==="notes")renderNotes();
+ if(id==="schedule")renderSchedule();
+ if(id==="leaderboard")renderLeaderboard();
 }
-function renderSubjects(){
-const g=grade.value||"1";subjects.innerHTML=subjectsByGrade[g].map(s=>`<div class="subject" onclick="openSubject('${s}')">${s}</div>`).join("");topics.innerHTML="";lessonContent.innerHTML="";
+
+function fillGrades(){
+ ["grade","bookGrade","lbGrade"].forEach(id=>{
+  const el=document.getElementById(id);
+  for(let i=1;i<=12;i++){
+   const o=document.createElement("option");
+   o.value=i;o.textContent=i+". клас";el.appendChild(o);
+  }
+ });
 }
-function openSubject(s){
-const list=topics[s]||["Основни знания","Важни понятия","Упражнения"];
-topics.innerHTML=`<h3>${s} — теми</h3><div class="grid">${list.map(t=>`<div class="topic" onclick="openLesson('${t}')">${t}</div>`).join("")}</div>`;
-lessonContent.innerHTML="";
+function loadSubjects(){
+ const g=document.getElementById("grade").value;
+ const s=document.getElementById("subject");
+ s.innerHTML="";
+ (subjectsByGrade[g]||[]).forEach(x=>s.add(new Option(x,x)));
+ loadTopics();
 }
-function openLesson(t){
-lessonContent.innerHTML=`<div class="card"><h3>${t}</h3><p>${lessons[t]||"Тук ще добавим пълен урок с обяснения, примери и задачи."}</p><button onclick="addPoints(5)">Отбележи урока като завършен (+5 точки)</button></div>`;
+function loadTopics(){
+ const s=document.getElementById("subject").value;
+ const t=document.getElementById("topic");
+ t.innerHTML="";
+ (topics[s]||["Основни знания"]).forEach(x=>t.add(new Option(x,x)));
+ loadLesson();
 }
-function renderTestTopics(){
-testTopics.innerHTML=Object.keys(topics).flatMap(s=>topics[s]).map(t=>`<div class="topic" onclick="startQuiz('${t}')">${t}</div>`).join("");
+function loadLesson(){
+ const t=document.getElementById("topic").value;
+ const s=document.getElementById("subject").value;
+ const g=document.getElementById("grade").value;
+ document.getElementById("lessonContent").innerHTML=
+ `<h2>${escapeHTML(s)} – ${g}. клас</h2><h3>Тема: ${escapeHTML(t)}</h3><div class="lesson">${escapeHTML(lessons[t]||"Материалът за тази тема предстои да бъде добавен.")}</div>`;
 }
-function startQuiz(t){
-quizTopic=t;currentQuiz=quizBank[t]||[];
-if(!currentQuiz.length){quiz.innerHTML="<p>Тестът по тази тема все още се подготвя.</p>";return;}
-quiz.innerHTML=`<h3>Тест: ${t}</h3>`+currentQuiz.map((q,i)=>`<div class="question"><strong>${i+1}. ${q[0]}</strong>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</div>`).join("")+`<button onclick="gradeQuiz()">Провери отговорите</button><div id="quizResult"></div>`;
+
+const testQuestions=[
+ ["Какво показва дробта 1/2?",["Една от две равни части","Две от три части","Една от три части"],0],
+ ["Кое е числителят в 3/5?",["5","3","8"],1],
+ ["Кое е знаменателят в 4/7?",["4","7","11"],1],
+ ["Колко е 1/5 + 2/5?",["3/5","3/10","2/5"],0],
+ ["Колко е 4/8?",["1/2","1/4","3/4"],0],
+ ["Коя дроб е по-голяма?",["1/4","3/4","Еднакви"],1],
+ ["Колко е 2/6 + 1/6?",["3/6","2/12","1/6"],0],
+ ["Коя дроб е равна на 1/2?",["2/4","1/3","3/5"],0],
+ ["Колко е 5/9 - 2/9?",["3/9","7/9","3/18"],0],
+ ["Кое число е числителят в 7/10?",["10","17","7"],2],
+ ["Колко е 2/3 + 1/3?",["1","2/3","3/6"],0],
+ ["Коя дроб е по-малка?",["1/8","1/4","1/2"],0],
+ ["Колко е 6/10 - 2/10?",["4/10","8/10","4/20"],0],
+ ["Кое е цяло?",["4/4","1/4","3/4"],0],
+ ["Колко е 1/4 + 1/4?",["2/4","1/8","1/4"],0],
+ ["Кое е вярно?",["3/5 е по-малко от 1/5","3/5 е по-голямо от 1/5","Те са равни"],1],
+ ["Колко е 7/7?",["0","1","7"],1],
+ ["Коя дроб е равна на 2/4?",["1/2","1/4","3/4"],0],
+ ["Колко е 3/10 + 4/10?",["7/10","7/20","1/10"],0],
+ ["Какво показва знаменателят?",["Броя на взетите части","На колко равни части е разделено цялото","Сбора"],1]
+];
+function startTest(){
+ const area=document.getElementById("testArea");
+ area.innerHTML="<h2>Тест: Обикновени дроби</h2>";
+ testQuestions.forEach((q,i)=>{
+  let html=`<div class="card"><b>${i+1}. ${q[0]}</b>`;
+  q[1].forEach((a,j)=>html+=`<label style="display:block"><input style="width:auto" type="radio" name="q${i}" value="${j}"> ${a}</label>`);
+  area.innerHTML+=html+"</div>";
+ });
+ area.innerHTML+='<button onclick="gradeTest()">Предай теста</button><div id="testResult"></div>';
 }
-function gradeQuiz(){
-let score=0;currentQuiz.forEach((q,i)=>{const a=document.querySelector(`input[name=q${i}]:checked`);if(a&&Number(a.value)===q[2])score++;});
-const percent=Math.round(score/currentQuiz.length*100);
-quizResult.innerHTML=`<h3>Резултат: ${score} от ${currentQuiz.length} (${percent}%)</h3>`;
-addPoints(score*2);
+function gradeTest(){
+ let score=0,answered=0;
+ testQuestions.forEach((q,i)=>{
+  const selected=document.querySelector(`input[name="q${i}"]:checked`);
+  if(selected){answered++;if(Number(selected.value)===q[2])score++;}
+ });
+ const result=document.getElementById("testResult");
+ result.innerHTML=`<div class="card"><h2>Резултат: ${score} от 20</h2><p>Отговорени въпроси: ${answered} от 20</p><p>${score>=16?"Отлична работа!":score>=10?"Добър опит! Преговори грешките си.":"Продължавай да упражняваш материала!"}</p></div>`;
+ addPoint(score);
 }
-function renderMaps(){
-mapTopics.innerHTML=Object.keys(topics).flatMap(s=>topics[s]).map(t=>`<div class="topic" onclick="openMap('${t}')">${t}</div>`).join("");
+function makeMap(){
+ const data={
+ fractions:["Числител","Знаменател","Равни части","Събиране","Изваждане","Съкращаване"],
+ bulgaria:["Хан Аспарух","681 година","Река Дунав","Прабългари и славяни","Византия","Нова държава"],
+ earth:["Мащаб","Легенда","Посоки","Географска мрежа","Релеф","Водни обекти"]
+ };
+ const select=document.getElementById("mapSelect");
+ const name=select.options[select.selectedIndex].text;
+ document.getElementById("mapContent").innerHTML=
+ `<div class="map-node"><h2>${name}</h2></div><div class="map-branches">`+
+ data[select.value].map(x=>`<div class="map-node">${x}</div>`).join("")+"</div>";
 }
-function openMap(t){
-mapResult.innerHTML=`<div class="card"><h3>${t}</h3><div class="grid"><div class="topic">📌 Основно понятие</div><div class="topic">↳ Важни характеристики</div><div class="topic">↳ Примери</div><div class="topic">↳ Приложение</div></div></div>`;
-}
-const vocab={
-en:{A1:[["Hello","Здравей"],["Book","Книга"],["School","Училище"],["Water","Вода"]],A2:[["Journey","Пътуване"],["Weather","Време"],["Healthy","Здравословен"]],B1:[["Environment","Околна среда"],["Experience","Опит"]],B2:[["Achievement","Постижение"],["Opportunity","Възможност"]]},
-de:{A1:[["Hallo","Здравей"],["Buch","Книга"],["Schule","Училище"]],A2:[["Reise","Пътуване"],["Wetter","Време"]],B1:[["Erfahrung","Опит"]],B2:[["Möglichkeit","Възможност"]]},
-fr:{A1:[["Bonjour","Здравей"],["Livre","Книга"],["École","Училище"]],A2:[["Voyage","Пътуване"],["Temps","Време"]],B1:[["Expérience","Опит"]],B2:[["Possibilité","Възможност"]]}
+const words={
+ en:{A1:["hello – здравей","book – книга","school – училище","water – вода"],A2:["beautiful – красив","journey – пътуване","usually – обикновено"],B1:["environment – околна среда","experience – опит"],B2:["achievement – постижение","opportunity – възможност"]},
+ de:{A1:["Hallo – здравей","Buch – книга","Schule – училище"],A2:["Freund – приятел","Reise – пътуване"],B1:["Erfahrung – опит"],B2:["Möglichkeit – възможност"]},
+ fr:{A1:["Bonjour – здравей","Livre – книга","École – училище"],A2:["Voyage – пътуване","Ami – приятел"],B1:["Expérience – опит"],B2:["Possibilité – възможност"]}
 };
-function renderWords(){const a=vocab[language.value][level.value];words.innerHTML=a.map(w=>`<div class="lb-entry"><strong>${w[0]}</strong>${w[1]}</div>`).join("");}
-function findBooks(){bookResults.innerHTML="<p>За този клас потърси отворени образователни ресурси и материали, чието използване е разрешено. Каталогът с конкретни учебници предстои да бъде добавен.</p>";}
+function languageLesson(){
+ const l=document.getElementById("language").value;
+ const level=document.getElementById("level").value;
+ document.getElementById("languageContent").innerHTML="<h2>Нови думи</h2>"+words[l][level].map(x=>`<p>${x}</p>`).join("");
+}
+function findBooks(){
+ const g=document.getElementById("bookGrade").value;
+ const s=document.getElementById("bookSubject");
+ const sub=subjectsByGrade[g]||[];
+ s.innerHTML="";
+ sub.forEach(x=>s.add(new Option(x,x)));
+ document.getElementById("bookContent").innerHTML=`<p>Избран е ${g}. клас. Предстои добавяне на проверени и разрешени ресурси за избрания предмет.</p>`;
+}
+
+function getNotes(){return JSON.parse(localStorage.getItem("uchi_notes")||"[]");}
+function saveNotes(notes){localStorage.setItem("uchi_notes",JSON.stringify(notes));}
+let editingNoteId=null;
+function saveNote(){
+ const title=document.getElementById("noteTitle").value.trim();
+ const body=document.getElementById("noteText").value.trim();
+ const category=document.getElementById("noteCategory").value;
+ if(!title||!body){alert("Моля, попълни заглавие и текст.");return;}
+ let notes=getNotes();
+ if(editingNoteId!==null){
+  const n=notes.find(x=>x.id===editingNoteId);
+  if(n){n.title=title;n.body=body;n.category=category;n.updatedAt=new Date().toISOString();}
+ }else{
+  notes.unshift({id:Date.now(),title,body,category,createdAt:new Date().toISOString(),updatedAt:null});
+ }
+ saveNotes(notes);
+ document.getElementById("noteTitle").value="";
+ document.getElementById("noteText").value="";
+ editingNoteId=null;
+ document.getElementById("noteFormTitle").textContent="Създай нова записка";
+ document.getElementById("cancelEdit").style.display="none";
+ renderNotes();
+}
+function formatDate(iso){
+ return new Date(iso).toLocaleString("bg-BG",{
+  day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"
+ });
+}
+function renderNotes(){
+ const notes=getNotes();
+ const list=document.getElementById("notesList");
+ if(!notes.length){list.innerHTML='<div class="card">Все още нямаш записки. Създай първата си записка отгоре!</div>';return;}
+ list.innerHTML=notes.map(n=>`
+ <div class="card">
+  <h3>${escapeHTML(n.title)}</h3>
+  <span class="small">${escapeHTML(n.category)}</span>
+  <p style="white-space:pre-wrap">${escapeHTML(n.body)}</p>
+  <div class="note-date">📅 Създадена на: ${formatDate(n.createdAt)}</div>
+  ${n.updatedAt?`<div class="note-date">✏️ Последна редакция: ${formatDate(n.updatedAt)}</div>`:""}
+  <div class="actions">
+   <button class="secondary" onclick="editNote(${n.id})">Редактирай</button>
+   <button class="danger" onclick="deleteNote(${n.id})">Изтрий</button>
+  </div>
+ </div>`).join("");
+}
+function editNote(id){
+ const n=getNotes().find(x=>x.id===id);if(!n)return;
+ editingNoteId=id;
+ document.getElementById("noteTitle").value=n.title;
+ document.getElementById("noteText").value=n.body;
+ document.getElementById("noteCategory").value=n.category;
+ document.getElementById("noteFormTitle").textContent="Редактирай записка";
+ document.getElementById("cancelEdit").style.display="inline-block";
+ document.getElementById("noteTitle").scrollIntoView({behavior:"smooth"});
+}
+function cancelEdit(){
+ editingNoteId=null;
+ document.getElementById("noteTitle").value="";
+ document.getElementById("noteText").value="";
+ document.getElementById("noteFormTitle").textContent="Създай нова записка";
+ document.getElementById("cancelEdit").style.display="none";
+}
+function deleteNote(id){
+ if(!confirm("Сигурен ли си, че искаш да изтриеш тази записка?"))return;
+ saveNotes(getNotes().filter(n=>n.id!==id));renderNotes();
+}
+function deleteAllNotes(){
+ if(!getNotes().length)return;
+ if(confirm("Да изтрия ли всички записки?")){
+  saveNotes([]);cancelEdit();renderNotes();
+ }
+}
 function addSchedule(){
-const d=day.value,t=time.value,s=scheduleSubject.value.trim();if(!t||!s){alert("Попълни часа и предмета.");return;}
-const a=JSON.parse(localStorage.getItem("uu_schedule")||"[]");a.push({day:d,time:t,subject:s});localStorage.setItem("uu_schedule",JSON.stringify(a));scheduleSubject.value="";renderSchedule();
+ const day=document.getElementById("day").value;
+ const subject=document.getElementById("scheduleSubject").value.trim();
+ const time=document.getElementById("scheduleTime").value;
+ if(!subject||!time){alert("Въведи предмет и час.");return;}
+ const data=JSON.parse(localStorage.getItem("uchi_schedule")||"[]");
+ data.push({id:Date.now(),day,subject,time});
+ localStorage.setItem("uchi_schedule",JSON.stringify(data));
+ document.getElementById("scheduleSubject").value="";
+ renderSchedule();
 }
 function renderSchedule(){
-const a=JSON.parse(localStorage.getItem("uu_schedule")||"[]");a.sort((x,y)=>x.time.localeCompare(y.time));
-scheduleList.innerHTML=a.length?a.map((x,i)=>`<div class="lb-entry">${x.day} • ${x.time} • ${x.subject}<button onclick="removeSchedule(${i})">Изтрий</button></div>`).join(""):"<p>Все още нямаш добавени часове.</p>";
+ const data=JSON.parse(localStorage.getItem("uchi_schedule")||"[]");
+ const days=["Понеделник","Вторник","Сряда","Четвъртък","Петък"];
+ document.getElementById("scheduleList").innerHTML=days.map(day=>{
+  const items=data.filter(x=>x.day===day).sort((a,b)=>a.time.localeCompare(b.time));
+  return `<div class="card"><h2>${day}</h2>${items.length?items.map(x=>`<p>🕒 ${x.time} – ${escapeHTML(x.subject)} <button class="danger" onclick="removeSchedule(${x.id})">Изтрий</button></p>`).join(""):"<p>Няма добавени предмети.</p>"}</div>`;
+ }).join("");
 }
-function removeSchedule(i){const a=JSON.parse(localStorage.getItem("uu_schedule")||"[]");a.splice(i,1);localStorage.setItem("uu_schedule",JSON.stringify(a));renderSchedule();}
-function addPoints(n){let p=Number(localStorage.getItem("uu_points")||0)+n;localStorage.setItem("uu_points",p);loadProfile();alert("Получаваш "+n+" точки!");}
-function saveName(){localStorage.setItem("uu_name",profileName.value.trim());loadProfile();}
-function loadProfile(){
-profileName.value=localStorage.getItem("uu_name")||"";profileGreeting.textContent=profileName.value?"Здравей, "+profileName.value+"!":"Добре дошъл!";
-points.textContent=localStorage.getItem("uu_points")||0;
-const today=new Date().toLocaleDateString("en-CA");let last=localStorage.getItem("uu_last_visit"),streak=Number(localStorage.getItem("uu_streak")||0);
-if(last!==today){if(last){let diff=(new Date(today)-new Date(last))/86400000;streak=diff===1?streak+1:1;}else streak=1;localStorage.setItem("uu_streak",streak);localStorage.setItem("uu_last_visit",today);}
-streak=document.getElementById("streak").textContent=localStorage.getItem("uu_streak")||0;
-reward.textContent=Number(streak)>=365?"👑 Корона със зелени рубини!":"Продължавай да учиш всеки ден!";
+function removeSchedule(id){
+ const data=JSON.parse(localStorage.getItem("uchi_schedule")||"[]").filter(x=>x.id!==id);
+ localStorage.setItem("uchi_schedule",JSON.stringify(data));renderSchedule();
 }
-function saveLBProfile(){
-const p={nickname:lbNickname.value.trim(),city:lbCity.value.trim(),school:lbSchool.value.trim(),grade:lbGrade.value};
-if(!p.nickname||!p.city||!p.school||!p.grade){alert("Попълни всички полета.");return;}
-localStorage.setItem("uu_lb_profile",JSON.stringify(p));loadLBProfile();
+function saveName(){
+ const name=document.getElementById("profileName").value.trim();
+ localStorage.setItem("uchi_name",name);
+ alert("Профилът е запазен!");
 }
-function loadLBProfile(){
-const p=JSON.parse(localStorage.getItem("uu_lb_profile")||"null");if(!p)return;
-lbRegistration.hidden=true;lbDashboard.hidden=false;lbWelcome.textContent="Здравей, "+p.nickname+"!";lbDetails.textContent=p.city+" • "+p.school+" • "+p.grade+". клас";showLeaderboard("national");
+function addPoint(points){
+ const total=Number(localStorage.getItem("uchi_points")||0)+points;
+ localStorage.setItem("uchi_points",total);
+ document.getElementById("points").textContent=total;
 }
-function editLBProfile(){lbDashboard.hidden=true;lbRegistration.hidden=false;const p=JSON.parse(localStorage.getItem("uu_lb_profile")||"{}");lbNickname.value=p.nickname||"";lbCity.value=p.city||"";lbSchool.value=p.school||"";lbGrade.value=p.grade||"";}
-function showLeaderboard(mode){
-const p=JSON.parse(localStorage.getItem("uu_lb_profile")||"null");if(!p)return;
-const score=Number(localStorage.getItem("uu_points")||0);
-let arr=[{...p,points:score}];
-if(mode==="school")arr=arr.filter(x=>x.school===p.school&&x.city===p.city);
-if(mode==="class")arr=arr.filter(x=>x.school===p.school&&x.city===p.city&&x.grade===p.grade);
-lbResults.innerHTML=arr.map((x,i)=>`<div class="lb-entry"><strong>${i+1}. ${x.nickname}</strong>${x.points} точки</div>`).join("");
+function updateStreak(){
+ const today=new Date().toLocaleDateString("en-CA");
+ const last=localStorage.getItem("uchi_last_day");
+ let streak=Number(localStorage.getItem("uchi_streak")||0);
+ if(last!==today){
+  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+  if(last===yesterday.toLocaleDateString("en-CA"))streak++;
+  else streak=1;
+  localStorage.setItem("uchi_last_day",today);
+  localStorage.setItem("uchi_streak",streak);
+ }
+ document.getElementById("streak").textContent=streak;
+ document.getElementById("crown").textContent=streak>=365?"👑 КОРОНА СЪС ЗЕЛЕНИ РУБИНИ!":streak>=30?"💎 Страхотна поредица!":"🌱 Продължавай да учиш!";
 }
-init();
+function saveLeaderboard(){
+ const profile={
+  nickname:document.getElementById("lbNickname").value.trim(),
+  city:document.getElementById("lbCity").value.trim(),
+  school:document.getElementById("lbSchool").value.trim(),
+  grade:document.getElementById("lbGrade").value
+ };
+ if(!profile.nickname){alert("Въведи потребителско име.");return;}
+ localStorage.setItem("uchi_umno_lb_profile",JSON.stringify(profile));
+ renderLeaderboard();
+}
+function renderLeaderboard(){
+ const p=JSON.parse(localStorage.getItem("uchi_umno_lb_profile")||"null");
+ const points=localStorage.getItem("uchi_points")||0;
+ document.getElementById("leaderboardContent").innerHTML=p?
+ `<div class="card"><h2>Твоят резултат</h2><p>${escapeHTML(p.nickname)}</p><p>${escapeHTML(p.city)} · ${escapeHTML(p.school)}</p><p>${p.grade}. клас</p><h2>${points} точки</h2></div>`:
+ '<div class="card">Все още няма записан профил в класацията.</div>';
+}
+function escapeHTML(str){
+ return String(str??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+fillGrades();
+loadSubjects();
+makeMap();
+renderNotes();
+renderSchedule();
+document.getElementById("profileName").value=localStorage.getItem("uchi_name")||"";
+document.getElementById("points").textContent=localStorage.getItem("uchi_points")||0;
+updateStreak();
+renderLeaderboard();
 </script>
 </body>
 </html>
